@@ -26,15 +26,18 @@ Not supported: BGEE / SoD on their own (the installer refuses them: BG2EE and EE
 engine 2.6 and older. On a game build IEX does not know,
 it stays inactive and says so in `IEX.log`.
 
-Linux has been tested under WSL2 (Windows Subsystem for Linux). Native Linux desktops have not been tested yet.
+Linux is tested on a native desktop (KDE) since 0.4.3, and was tested under WSL2 before.
 
-## What's new in 0.4.2
+## What's new in 0.4.3
 
-- **Show FPS**: an optional frames-per-second counter (Options > IEX Options > Uncap FPS), off by default.
-- **Per-creature UUIDs** (`EEex_Sprite_GetUUID` and co.), compatible with EEex saves. Requested by Endarire. See
-  [docs/LUA_API.md](docs/LUA_API.md#creature-uuids).
-- **Less slowdown with Lua-heavy mods** such as Tweaks Anthology (faster engine field access, Lua garbage collection
-  tuned).
+- **Critical hit immunity and bypass stats** (opcode 401: `IEX_CRITICAL_HIT_IMMUNITY`, `IEX_CRITICAL_HIT_BYPASS`).
+  Requested by Endarire. See [docs/FEATURES.md](docs/FEATURES.md#critical-hit-stats).
+- **Item charges from Lua and an item use listener** (`IEX_Sprite_UseItemCharge`, `IEX_Sprite_AddUseItemListener`).
+  Requested by Endarire. See [docs/LUA_API.md](docs/LUA_API.md#item-charges-and-item-use).
+- **Damage dealt listener** (`IEX_Sprite_AddDamageListener`). Requested by Endarire. See
+  [docs/LUA_API.md](docs/LUA_API.md#damage-dealt-listener).
+- **Cumulative caster level**: opcode 191 bonuses add up (on by default). See
+  [docs/FEATURES.md](docs/FEATURES.md#cumulative-caster-level).
 
 Full list: [CHANGELOG.md](CHANGELOG.md).
 

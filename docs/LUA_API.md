@@ -6,7 +6,8 @@ IEX gives mods the EEex Lua API under the same names, plus a few `IEX_*` functio
 2. [Features and detection](#features-and-detection)
 3. The `IEX_*` additions: [camera](#camera), [keys and actions](#keys-and-direct-actions),
    [frame rate](#frame-rate), [HD area tiles](#hd-area-tiles), [class spell lists](#class-spell-lists), [kits](#kits),
-   [fog of war](#fog-of-war-viewers), [object ids](#object-ids), [creature UUIDs](#creature-uuids), [Pathfinding Redux](#pathfinding-redux),
+   [fog of war](#fog-of-war-viewers), [object ids](#object-ids), [creature UUIDs](#creature-uuids), [item charges](#item-charges-and-item-use),
+   [damage listener](#damage-dealt-listener), [critical hit stats](#critical-hit-stats), [caster level](#cumulative-caster-level), [Pathfinding Redux](#pathfinding-redux),
    [native hook points](#native-hook-points), [network bridge](#loopback-network-bridge), [utilities](#utilities)
 
 Engine objects (sprites, areas, effects...) are userdata with the same field names as under EEex. Numbers are
@@ -49,6 +50,9 @@ end
 | `IEX_Features.frameInterpolation` | Frame interpolation available. |
 | `IEX_Features.pathfindingRedux` | Native Pathfinding Redux policy on. |
 | `IEX_Features.kitLimit`, `IEX_KitLimit()` | [Unlimited kits](#kits) on (call sites patched). |
+| `IEX_Features.critStats` | [Critical hit stats](#critical-hit-stats) available. |
+| `IEX_Features.damageListener` | [Damage dealt listener](#damage-dealt-listener) available. |
+| `IEX_Features.cumulativeCasterLevel`, `IEX_CasterLevel()` | [Cumulative caster level](#cumulative-caster-level) on. |
 | `IEX_Features.engineFixes`, `IEX_EngineFixes()` | `{ name = installed }` for each [engine fix](FEATURES.md#engine-fixes). |
 | `IEX_Features.stickHooks` | Number of StickLuaFunctions hooks IEX runs natively on this build. |
 | `IEX_Log(text)` | Writes a line to `IEX.log`. |
@@ -201,6 +205,75 @@ last number given, both saved by the engine. A creature from an older save gets 
 (simulacrum, project image) or a summon gets a new number. IEX extra: a creature that arrives with a number another
 loaded creature already has (a broken save) gets a new one, so numbers stay unique; an error in a callback is logged
 and the load goes on.
+
+## Item charges and item use
+
+Requested by Endarire. No EEex equivalent.
+
+| Function | Behaviour |
+|---|---|
+| `IEX_Sprite_UseItemCharge(sprite, slot[, ability = 0])` -> remaining, outcome, or `nil, reason` | Uses one charge of the item in equipment slot `slot` (0-38, as `sprite.m_equipment.m_items`), or one item of its stack when it is stackable (scrolls, potions: the stack count is the first counter). `ability` 0-2 picks the counter of that ability. When the count reaches 0 the ability's "when drained" rule applies (ITM extended header +0x24): 0 stays (`'kept'`), 1 vanishes (`'removed'`), 2 becomes its used-up item (`'replaced'`, ITM header +0x10; `'removed'` when it names none), 3 recharges (`'kept'`). `remaining` is the count left, `outcome` is `'used'` while it is above 0. Nothing used: `nil, 'no item'` (bad or empty slot), `nil, 'no charges'` (an item without charges), `nil, 'empty'` (counter already at 0). Removal and replacement run as instant script actions (`DestroyItem` / `TakeItemReplace`, the first item with that resref); the replaced item shows in the slot a moment later. |
+| `IEX_Sprite_AddUseItemListener(fn)` | `fn(sprite, info, action)` runs when a creature starts an item use action: every ACTION.IDS action named `UseItem*` (UseItem, UseItemPoint, UseItemSlot, UseItemSlotAbility...). `info = { resref, slot, ability, actionId, actionName }` from the action's parameters (`slot` is otherwise the first slot holding the item; `ability` nil when the action does not say). Return true to cancel: the action becomes NoAction and nothing is used up. Event name for `IEX_AddListener`: `'SpriteUseItem'`. |
+
+```lua
+-- a familiar casts the scroll instead of its master
+IEX_Sprite_AddUseItemListener(function(sprite, info, action)
+    if not wantsFamiliarCast(sprite, info.resref) then return end
+    IEX_Sprite_UseItemCharge(sprite, info.slot, info.ability or 0)   -- one scroll of the stack / one wand charge
+    -- queue the spell on the familiar here
+    return true
+end)
+```
+
+Tested on Windows (under Wine) and Linux with scripted `UseItem`. Not tested yet: a quick item clicked on the action
+bar, items aimed at a point (UseItemPoint), EET.
+
+## Damage dealt listener
+
+Requested by Endarire ("a hook that fires after damage is dealt"). IEX 0.4.3+; `IEX_Features.damageListener` tells
+whether the build supports it.
+
+```lua
+IEX_Sprite_AddDamageListener(function(context)
+    if context.hpLost > 0 and context.source then
+        -- context.source hurt context.target for context.hpLost hit points
+    end
+end)
+```
+
+It runs after an opcode 12 (Damage) effect has been applied to a creature, whatever brought it: weapon hits (the
+base weapon damage is an opcode 12 effect), spells, items, scripts, poison ticks. Once per effect.
+
+| Field | Value |
+|---|---|
+| `target`, `targetID` | the creature hit and its object id |
+| `source`, `sourceID` | the effect's source object (`nil` / -1 when there is none or it no longer exists) |
+| `effect` | the `CGameEffect`; in mode 0 `m_effectAmount` holds the final amount (after resistances) |
+| `damage` | `effect.m_effectAmount` (modes 2 and 3: still the percentage, use `hpLost`) |
+| `damageType` | `m_dWFlags & 0xFFFF0000` (DMGTYPE.IDS: 0 crushing, 0x10000 acid, 0x20000 cold, 0x40000 electricity, 0x80000 fire...) |
+| `mode` | `m_dWFlags & 0xFFFF` (0 normal, 1 set to value, 2 set to %, 3 lose %) |
+| `hpBefore`, `hpAfter` | the target's current hit points before and after |
+| `hpLost` | `hpBefore - hpAfter`: 0 when resisted or immune, negative if they went up |
+
+Return values are ignored (the damage is done). The listener runs inside the engine's effect processing: apply
+follow-up effects through a queued action or on the next tick. To change damage before it lands, use
+`EEex_Sprite_AddAlterBaseWeaponDamageListener` (weapon hits) or opcode 403. `IEX_DamageListenerInfo()` gives the
+hook state for debugging (`hooked`, `calls`, `dispatched`, `refused`).
+
+Tested on Windows (under Wine) and Linux: 10 fire damage is 10 hit points, 5 with 50% fire resistance, 0 with 100%;
+weapon hits report the attacker as source.
+
+## Critical hit stats
+
+Extended stats `IEX_CRITICAL_HIT_IMMUNITY` (on the target: critical hits become normal hits, as with a helmet) and
+`IEX_CRITICAL_HIT_BYPASS` (on the attacker: critical rolls stay critical hits whatever the helmet or immunity), set
+with opcode 401; see [FEATURES.md](FEATURES.md#critical-hit-stats). Read them with `IEX_GetExtendedStat(sprite, id)`.
+`IEX_Features.critStats`: the rule can run on this build (the stats still need their `STATS.IDS` rows).
+
+## Cumulative caster level
+
+`IEX_Features.cumulativeCasterLevel`: on (installed, or waiting for the first opcode 191 effect).
+`IEX_CasterLevel()` -> `{installed, why}`. See [FEATURES.md](FEATURES.md#cumulative-caster-level).
 
 ## Pathfinding Redux
 

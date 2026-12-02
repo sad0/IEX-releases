@@ -2,6 +2,38 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.4.3 (2026-12-02)
+
+New:
+
+- **Critical hit immunity and bypass stats** (Windows + Linux): two extended stats set with opcode 401, like any
+  EEex extended stat. `IEX_CRITICAL_HIT_IMMUNITY` not 0 on a creature turns the critical hits it takes into normal
+  hits, as a helmet does. `IEX_CRITICAL_HIT_BYPASS` not 0 on an attacker keeps its critical rolls critical, whatever
+  the target's helmet or immunity. From spells, kits or equipped items; with neither stat set, critical hits are
+  unchanged. The installer adds both names to `STATS.IDS` (first free ids from 203) and `X-STATS.2DA`: look the ids
+  up by name. Requested by Endarire. See [docs/FEATURES.md](docs/FEATURES.md#critical-hit-stats).
+- **Use up item charges from Lua**: `IEX_Sprite_UseItemCharge(sprite, slot[, ability])` takes one charge from a
+  wand, or one item from a stack (scrolls, potions), and applies the item's own "when drained" rule at 0 (stays,
+  vanishes, becomes its used-up item, recharges). And **an item use listener**,
+  `IEX_Sprite_AddUseItemListener(fn)`: it runs when a creature starts an item use action and can cancel it, for
+  example to spend the charge and have a familiar cast the spell instead. Requested by Endarire. See
+  [docs/LUA_API.md](docs/LUA_API.md#item-charges-and-item-use).
+- **Damage dealt listener**: `IEX_Sprite_AddDamageListener(fn)` runs after damage is dealt to a creature (weapon
+  hits, spells, items, scripts, poison ticks) with the target, the source, the damage and its type, and the hit
+  points before and after. Requested by Endarire. See [docs/LUA_API.md](docs/LUA_API.md#damage-dealt-listener).
+- **Cumulative caster level** (on by default): opcode 191 casting level bonuses add up (two +1 give +2) instead of
+  the last one winning. `Baldur.lua` `'IEX','Cumulative Caster Level'` 0, or the Engine Fixes tab of the IEX options
+  screen, turns it off. See [docs/FEATURES.md](docs/FEATURES.md#cumulative-caster-level).
+
+Changed:
+
+- The Windows build is now cross-compiled on Linux (clang-cl, same Microsoft C runtime as before) and was tested
+  under Wine. The Linux build is tested on a native Linux desktop.
+
+Not tested yet, share your results: the Windows build on a real Windows PC; a quick item clicked on the action bar
+and items aimed at a point (UseItemPoint) with the item use listener; the engine's "critical hit" message for a
+critical hit the immunity stopped; EET.
+
 ## 0.4.2 (2026-11-22)
 
 New:

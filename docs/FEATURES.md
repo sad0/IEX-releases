@@ -62,6 +62,48 @@ Every creature has a number that stays the same across saves and area changes, a
 (`EEex_Sprite_GetUUID`, see [LUA_API.md](LUA_API.md#creature-uuids)). Mods use it to remember a creature between
 sessions. Nothing to set. Saves keep their numbers when moved between EEex and IEX. Requested by Endarire.
 
+## Critical hit stats
+
+Two extended stats for mods, set with opcode 401 (special = the stat id from `STATS.IDS`; mods look the id up by
+name: `IDS_OF_SYMBOL (~STATS~ ~IEX_CRITICAL_HIT_IMMUNITY~)`, parameter 2 = 1 to set, parameter 1 = 1). IEX's
+installer adds them (first free ids from 203) with their `X-STATS.2DA` rows (min 0, max 1, default 0).
+
+- `IEX_CRITICAL_HIT_IMMUNITY` not 0 on a creature: critical hits against it become normal hits, as with a helmet
+  that averts critical hits (normal damage, no opcode 341 effect).
+- `IEX_CRITICAL_HIT_BYPASS` not 0 on an attacker: its critical rolls stay critical hits, whatever the target's helmet
+  or immunity.
+- From spells, kits (permanent effects) or equipped items. With neither stat set, critical hits are unchanged. No
+  setting: the rule is active when the stats are in `STATS.IDS`.
+
+Tested on Windows (under Wine) and Linux in a fight where every roll is a critical hit, 15 hits per case: no stat 15
+critical hits; immunity 0; immunity + bypass 15; helmet 0; helmet + bypass 15. Not tested yet: whether the engine's
+own "critical hit" feedback line still shows for a critical hit the immunity stopped. Requested by Endarire.
+
+## Item charges and item use
+
+`IEX_Sprite_UseItemCharge` uses up a wand charge or one item of a stack from Lua, with the item's own "when drained"
+rule, and `IEX_Sprite_AddUseItemListener` lets a mod see, and cancel, a creature starting to use an item. See
+[LUA_API.md](LUA_API.md#item-charges-and-item-use). Requested by Endarire.
+
+## Damage dealt listener
+
+`IEX_Sprite_AddDamageListener` runs a Lua function after damage is dealt to a creature (weapon hits, spells, items,
+scripts, poison ticks), with the damage, its type, the hit points before and after, and the source. See
+[LUA_API.md](LUA_API.md#damage-dealt-listener). Requested by Endarire.
+
+## Cumulative caster level
+
+Opcode 191 (casting level bonus) normally sets the wizard or priest casting level bonus: two +1 items give +1, and
+the last effect applied wins (a -1 curse can wipe out a +3 item). With IEX each opcode 191 effect adds its value: two
++1 give +2, +3 and -1 give +2. A single effect behaves as before.
+
+- On by default. `Baldur.lua` `SetPrivateProfileString('IEX','Cumulative Caster Level','0')` turns it off (restart
+  needed; also on the Engine Fixes tab of the IEX options screen). Environment variable
+  `IEX_CUMULATIVE_CASTER_LEVEL=0` / `1` for tests.
+- `IEX.log`: `Cumulative caster level: waiting for the first opcode 191 effect`, then `... on (op191 effects add up)`.
+
+Tested on Windows (under Wine) and Linux: two +1 effects give a bonus of 2.
+
 ## HD area tiles
 
 Area graphics (the tiles of the background) drawn at 2x, 4x or 8x resolution, from HD packs installed in
@@ -297,6 +339,7 @@ IEX has the options screen EEex mods register their tabs in (`EEex_Options_*`), 
 | IEX | Engine Fixes | 1 | [Engine fixes](#engine-fixes) |
 | IEX | Engine Fix `<name>` | 1 | Engine fixes (one key per fix) |
 | IEX | Unlimited Kits | 1 | [Unlimited kits](#unlimited-kits) |
+| IEX | Cumulative Caster Level | 1 | [Cumulative caster level](#cumulative-caster-level) |
 | EEex | Uncap FPS | 1 | Frame rate |
 | EEex | VSync Enabled | 1 | Frame rate |
 | EEex | Uncap FPS Limit Enabled | 0 | Frame rate |
@@ -318,4 +361,5 @@ Environment variables (for testing; set them before starting the game):
 | `IEX_NO_PATHFINDING=1` | Pathfinding Redux hooks not installed. |
 | `IEX_ENGINE_FIXES=0` / `1` | [Engine fixes](#engine-fixes) master switch (overrides `Baldur.lua`). |
 | `IEX_KIT_LIMIT=0` / `1` | [Unlimited kits](#unlimited-kits) off / on (overrides `Baldur.lua`). |
+| `IEX_CUMULATIVE_CASTER_LEVEL=0` / `1` | [Cumulative caster level](#cumulative-caster-level) off / on (overrides `Baldur.lua`). |
 | `IEX_ENGINE_FIXES_OFF=name,name` | The engine fixes named off (the per-fix `Baldur.lua` keys are then ignored). |
