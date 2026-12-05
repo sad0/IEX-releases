@@ -158,6 +158,53 @@ Limit: WeiDU's `ADD_SPELL` still fills slots 01-50 only.
 
 Tested with IEX on Windows; Linux uses the same native switch.
 
+## Multiclasses
+
+Any 2 or 3 of the 11 base classes (fighter, paladin, ranger, cleric, druid, shaman, mage, sorcerer, monk, thief,
+bard), including two of one group (fighter / paladin, cleric / druid, thief / bard): 157 new classes. A creature has
+one wizard and one priest spell book, and a spontaneous caster cannot share its book with a class that memorizes, so
+there is no sorcerer with mage or bard, and no shaman with cleric, druid, paladin or ranger. Requested by Endarire.
+
+- **Install**: WeiDU component 4 of `IEX/IEX.tp2`, "Multiclasses". It copies `IEXMULTI.2DA` (the class table), adds
+  the classes to `CLASS.IDS` and their names and descriptions to `CLASTEXT.2DA` (English).
+- **Creation**: the class screen gets a **Multiclass** button. Pick 2 or 3 classes, then one kit per class. The
+  creation goes on with the steps of every part (spells of each book, hated race, thief skills...).
+- **Rules**: saving throws and THAC0 are the best of the parts, hit points and experience follow the vanilla
+  multiclass rules, each part gets its class abilities, bard song, monk fists, turn undead, fallen paladin or ranger,
+  action bar buttons. Class tables (THIEFSKL, CLASTHAC, PROFSMAX...) without a row for the class are answered from the
+  parts' rows; a mod's own row wins.
+- **Races**: a race takes a multiclass when it takes each part and every vanilla multiclass made of its parts. Humans
+  take none, as in the vanilla game; paladin and monk combinations need the "every race" option.
+- **Options** (IEX options screen, tab **Multiclasses**; all off by default, vanilla rules):
+  `'IEX','Multiclass Weapon Proficiencies','1'` best of the parts; `'IEX','Multiclass Item Usability','1'` an item is
+  usable if one part can use it; `'IEX','Multiclass Races','1'` every race takes every class.
+  `'IEX','Multiclass','0'` turns the feature off (restart needed); environment variable `IEX_MULTICLASS=0` / `1`.
+- **Class IDs**: 124 classes have a fixed ID; the others get a free ID the first time a game uses them (kept in the
+  save). Scripts and mods should name the class: `IEX_Multiclass_IdOf("FIGHTER_PALADIN_MONK")`.
+- Known limits: a Cleric/Sorcerer memorizes its priest spells in game (not at creation); a shaman part next to a
+  wizard book gets its priest spells at the first level up; level drain does not lower thief skills.
+- Lua: `IEX_Multiclass()`, `IEX_Multiclass_Classes()`, `IEX_Multiclass_SubClasses(id)`, `IEX_Multiclass_Assign(name)`,
+  `IEX_Multiclass_IdOf(name)`, `IEX_Multiclass_NameOf(id)`, `IEX_Multiclass_SetOption(name, value)`.
+
+Tested on Linux and on Windows under Wine.
+
+## Free kits and free dual class
+
+Two options of the multiclass module, **off by default**: IEX does not change the game's rules unless asked. IEX
+options screen, tab **Multiclasses**, or `Baldur.lua`.
+
+- **Free Kits** (`'IEX','Free Kits','1'`): every race may take every kit of its class, single classes and
+  multiclasses alike. A gnome mage can stay a generalist or take any school; any race can be a Dwarven Defender. The alignment
+  limits of kits stay.
+- **Free Dual Class** (`'IEX','Free Dual Class','1'`): a human may dual-class from any base class into any base class
+  (paladin, monk, bard, sorcerer and shaman too), and picks a kit for the new class with the **Kit** button of the
+  dual-class screen. The vanilla rules stay: humans only, ability minimums, alignment, the old class frozen until the
+  new one passes its level. Excluded, as for multiclasses: sorcerer with mage or bard, shaman with cleric, druid,
+  paladin or ranger. A mage who becomes a bard, or a bard who becomes a mage, keeps the wizard book. Kits the vanilla
+  game never lets dual-class (Dwarven Defender, Barbarian, Wild Mage, kits added by mods without a DUALCLAS row) can.
+
+Tested on Linux and on Windows under Wine.
+
 ## Unlimited kits
 
 The engine keeps the class abilities table (CLAB) of only 256 kits: a single-class kit on `KITLIST.2DA` row 257 or
@@ -340,6 +387,12 @@ IEX has the options screen EEex mods register their tabs in (`EEex_Options_*`), 
 | IEX | Engine Fix `<name>` | 1 | Engine fixes (one key per fix) |
 | IEX | Unlimited Kits | 1 | [Unlimited kits](#unlimited-kits) |
 | IEX | Cumulative Caster Level | 1 | [Cumulative caster level](#cumulative-caster-level) |
+| IEX | Multiclass | 1 | [Multiclasses](#multiclasses) (needs WeiDU component 4) |
+| IEX | Multiclass Weapon Proficiencies | 0 | Multiclasses |
+| IEX | Multiclass Item Usability | 0 | Multiclasses |
+| IEX | Multiclass Races | 0 | Multiclasses |
+| IEX | Free Kits | 0 | [Free kits](#free-kits-and-free-dual-class) |
+| IEX | Free Dual Class | 0 | [Free dual class](#free-kits-and-free-dual-class) |
 | EEex | Uncap FPS | 1 | Frame rate |
 | EEex | VSync Enabled | 1 | Frame rate |
 | EEex | Uncap FPS Limit Enabled | 0 | Frame rate |
@@ -362,4 +415,5 @@ Environment variables (for testing; set them before starting the game):
 | `IEX_ENGINE_FIXES=0` / `1` | [Engine fixes](#engine-fixes) master switch (overrides `Baldur.lua`). |
 | `IEX_KIT_LIMIT=0` / `1` | [Unlimited kits](#unlimited-kits) off / on (overrides `Baldur.lua`). |
 | `IEX_CUMULATIVE_CASTER_LEVEL=0` / `1` | [Cumulative caster level](#cumulative-caster-level) off / on (overrides `Baldur.lua`). |
+| `IEX_MULTICLASS=0` / `1` | [Multiclasses](#multiclasses) off / on (overrides `Baldur.lua`). |
 | `IEX_ENGINE_FIXES_OFF=name,name` | The engine fixes named off (the per-fix `Baldur.lua` keys are then ignored). |

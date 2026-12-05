@@ -2,6 +2,34 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.5.0 (2026-12-05)
+
+New:
+
+- **Multiclasses** (Windows + Linux, new WeiDU component 4 "Multiclasses"): any 2 or 3 of the 11 base classes, 157
+  new classes on top of the 12 vanilla multiclasses, one kit per class. Character creation gets a **Multiclass**
+  button on the class screen. Excluded: a sorcerer with a mage or a bard, a shaman with a cleric, druid, paladin or
+  ranger (their spell books cannot be shared). Without the component, or with `Baldur.lua`
+  `SetPrivateProfileString('IEX','Multiclass','0')`, the game is unchanged. Options (tab **Multiclasses** of the IEX
+  options screen, all off by default = vanilla rules): best weapon proficiencies of the parts, items usable if one
+  part can use them, every race takes every class. Requested by Endarire. See
+  [docs/FEATURES.md](docs/FEATURES.md#multiclasses).
+- **Free Kits** (option, off by default): every race may take every kit of its class (a gnome mage is no longer
+  forced to be an Illusionist, any race can be a Dwarven Defender...). `'IEX','Free Kits','1'` or the Multiclasses tab. See
+  [docs/FEATURES.md](docs/FEATURES.md#free-kits-and-free-dual-class).
+- **Free Dual Class** (option, off by default): a human may dual-class from any base class into any base class,
+  paladin, monk, bard, sorcerer and shaman included, and picks a kit for the new class. Same spell book exclusions as
+  multiclasses; a mage who becomes a bard (or a bard who becomes a mage) keeps the wizard book.
+  `'IEX','Free Dual Class','1'` or the Multiclasses tab. See
+  [docs/FEATURES.md](docs/FEATURES.md#free-kits-and-free-dual-class).
+
+Changed:
+
+- The Windows build is now cross-compiled with MinGW-w64 (static C++ runtime). Tested under Wine.
+
+Not tested yet, share your results: the Windows build on a real Windows PC; EET; multiclasses with mods that add
+classes or kits.
+
 ## 0.4.3 (2026-12-02)
 
 New:
