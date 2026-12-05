@@ -23,6 +23,11 @@ New:
   `'IEX','Free Dual Class','1'` or the Multiclasses tab. See
   [docs/FEATURES.md](docs/FEATURES.md#free-kits-and-free-dual-class).
 
+A word on balance: yes, multiclasses, free kits and free dual class can be a bit broken and unbalanced. But
+everything is optional: you can install IEX without changing the game's rules at all. The multiclasses are a separate
+component you choose to install, and free kits and free dual class are off by default. If you use them, it's up to you
+to tune your own difficulty, for example with other mods.
+
 Changed:
 
 - The Windows build is now cross-compiled with MinGW-w64 (static C++ runtime). Tested under Wine.
