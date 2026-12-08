@@ -62,6 +62,7 @@ Details, uninstall, update and troubleshooting: [docs/INSTALL.md](docs/INSTALL.m
 | [docs/MOD_COMPAT.md](docs/MOD_COMPAT.md) | Which EEex mods work, what is missing |
 | [docs/HD_PACKS.md](docs/HD_PACKS.md) | Authors of HD area packs |
 | [docs/LUA_API.md](docs/LUA_API.md) | Modders: IEX's own Lua functions, how EEex calls are handled |
+| [docs/MODDERS.md](docs/MODDERS.md) | Mod authors: detecting IEX, the EEex alias, what is supported |
 | [CHANGELOG.md](CHANGELOG.md) | Changes per version |
 
 ## Reporting problems

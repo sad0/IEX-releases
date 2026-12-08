@@ -2,6 +2,36 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.2 (2026-12-09)
+
+For morpheus562's mods: his Skills and Abilities, Tactics Remix, Enhanced Powergaming Scripts and morpheus-tweaks
+components below now run under IEX unchanged (except where noted). Nothing changes for games without them.
+
+### New
+- **Favored Soul (Skills and Abilities #490)**, Linux + Windows: native hook point `itemClassUsable` on the two class checks of an item (inventory and equip), and `EEex_TryLabel`. The mod's two asm requests (`MOFS-WeaponClassCheck` / `MOFS-EquipClassCheck`) are routed to it: a Favored Soul can use the weapons the mod allows. Without the mod nothing is hooked into Lua.
+- **IEX component 6: empty `InfinityLoader.db`**, for mods that append EEex loader patterns to it (Skills and Abilities stops at install without the file). Install it only for those mods: other installers read the file as "EEex's loader is here" (Wares of the Planes, chriz-bg-modpack #630), which is why core does not create it. Uninstall the component to remove the file.
+- **IE Subraces (morpheus-tweaks #7) with IEX's Race & Class screen** (component 4), Linux + Windows: the screen lists the mod's races (Planetouched included) and opens its subrace popup; the subrace picked is kept. Before, the screen skipped the popup and characters got no subrace. Tested with Infinity UI++ 1.4.
+- `CAIObjectType:evalAsAIBase(caller)` (Tactics Remix's AI triggers: `MOIsMoving`, `MOIsCasting`, `MORemoveMagic1`...). It returns the object typed to its class (a creature is a `CGameSprite`).
+- `CDerivedStats:GetSpellState` / `GetAtOffset`, `CGameSprite:getCastTimerPercentage` (`EEex_Sprite_GetCastTimerPercentage`), `EEex_PointerSize` / `EEex_PtrSize`.
+- [docs/MODDERS.md](docs/MODDERS.md): IEX for mod authors (how to detect IEX, the EEex alias, what is and is not supported, class IDs).
+
+- **morpheus-tweaks #11 (Engine-Level Fixpack) and #12 (Time Stop timers)**, for morpheus562's mods: the mod's EEex hook requests now go to native IEX hook points (no asm, no JIT); its Lua files run unchanged. Linux + Windows: summon pools (deva / planetar past the summon limit), scribe-scroll school, coast fog, sequencer range, Lightning Bolt path, Spell Shield, save feedback (the message shows the winning roll), the blind-death guard of M_MOBLND, and Linux ports of its three byte patches (backstab Dexterity threshold, non-party item slot, trigger override scope). Windows only for now: Simulacrum spellbook, NPC level-table replacement, weapon-hand bonuses, and **Time Stop #12** (creature timers in the caster's area are held while time is stopped). Not done: M_MOBLND's footprint sight (it needs `EEex_Architecture`). As shipped, both components ask for EEex component 1 and do not install under IEX (as #10; a one-line change in the mod fixes it). Details: [MORPHEUS_FIXPACK.md](https://github.com/sad0/IEX/blob/main/docs/MORPHEUS_FIXPACK.md).
+- **Damage dice advantage / disadvantage / reroll**, Linux + Windows: extended stats set with opcode 401. `IEX_WEAPON_DICE_ADVANTAGE` / `_DISADVANTAGE` (0 to 4) roll a creature's weapon damage dice again and keep the best / worst full roll; `IEX_DICE_REROLL_BELOW` rerolls weapon dice showing N or less once (Great Weapon Fighting). `IEX_SPELL_DICE_ADVANTAGE` / `_DISADVANTAGE` / `IEX_SPELL_DICE_REROLL_BELOW` do the same for the opcode 12 (Damage) and 17 (Heal) dice of the creature's spells. New Lua value point `effectDice(source, target, opcode, numDice, diceSize, roll)` (Maximize / Empower). All 0 by default: no rule changes. Requested by Endarire. Docs: [DAMAGE_DICE.md](https://github.com/sad0/IEX/blob/main/docs/DAMAGE_DICE.md).
+- **Metamagic hooks**, Linux + Windows: `IEX_SPELL_PENETRATION` (Penetrating Spell), `IEX_DAMAGE_TYPE_SUBST` (Elemental Substitution), `IEX_IGNORE_SILENCE` (Silent Spell: the creature's own casts skip the silence test; scripts still see it silenced), `IEX_IGNORE_SPELL_FAILURE` (Still Spell; dead magic still fails), `IEX_SPELL_RANGE_PERCENT` (Distant Spell), `IEX_SPELL_MIN_RANGE` (Reach Spell). Lua: `IEX_Spell_CastOnSecondTarget` (Twin Spell), `IEX_Spell_SetRangeMultiplier`, `IEX_Spell_SetReach`, `IEX_Projectile_SetLingering` (Lingering Spell, from an opcode 408 mutator), `IEX_ExtendedStatId`. All off by default. Requested by Endarire. Docs: [METAMAGIC_HOOKS.md](https://github.com/sad0/IEX/blob/main/docs/METAMAGIC_HOOKS.md).
+- **`IEX_HASTE_LEVEL`**, Linux + Windows: computed extended stat, 0 not hasted (movement-only haste counts as 0), 1 haste, 2 improved haste. Counts opcode 16 and the spells listed in the new `IEXHASTE.2DA` (Spell Revisions' Haste / Improved Haste, Offensive Spin). Lua `IEX_Sprite_GetHasteLevel(sprite)`. Requested by Endarire. Docs: [HASTE_LEVEL.md](https://github.com/sad0/IEX/blob/main/docs/HASTE_LEVEL.md).
+- **SPLPROT.2DA reads extended stats**: SPLPROT rows (opcodes 318 / 324 / 326...) can test X-STATS.2DA stats such as `IEX_HASTE_LEVEL`; the engine alone always read 0 for them.
+
+### Changed
+- Native hooks on the same engine call now run one after the other (SadoEE's stealth reveal with Silent Spell): the second one now chains over the first instead of failing to install.
+- `EEex_Resource_Fetch` returns a resource object (`Demand()`, `nSize`) for every resource type, as EEex does (morpheus-tweaks #11, Skills and Abilities' retraining, chriz's scroll casting). `EEex_UDToPtr` accepts a number.
+- IEX #4 (multiclasses) leaves alone a class ID that CLASS.IDS gives to another mod's class: no default class on it, never assigned in a game, and no second CLASS.IDS line written over it at install.
+- `EEex_Object_EvalStringAsAIBase` returns the object typed to its class (it returned a plain `CGameObject`).
+
+### Fixed
+- **Opcode 402**: a permanent effect is now marked done after its Lua function runs, not before. Radiant and Negative Energy (morpheus-tweaks #10) returned at once and dealt no energy damage.
+
+Tested in game on Linux and Wine (BG2EE 2.7.3), on fresh installs from these zips: Favored Soul, IE Subraces + Infinity UI++ 1.4, morpheus-tweaks #11 + #12 (Windows: installed with the `REQUIRE_COMPONENT` line edited; Linux: its Lua files copied, its installer needs the Windows exe) including Time Stop under Wine, the metamagic phase with SadoEE's stealth reveal chained on Silent Spell, haste levels and dice. On Linux only: Tactics Remix #58 #62 + Enhanced Powergaming Scripts #14 (short fight, no Lua error), Radiant and Negative Energy #10 (same `REQUIRE_COMPONENT` edit). Not tested: a real Windows PC, EET, the subrace applied in game after creation, morpheus-tweaks #9; for the fixpack, real fights for most fixes (dual wield, an NPC level-table swap, contingencies during Time Stop).
+
 ## 0.6.1 (2026-12-08)
 
 ### New

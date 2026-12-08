@@ -48,6 +48,12 @@ same save (2026-10-30). Mod tp2 files had their EEex install checks adapted ([be
 | Bubb's Spell Menu Extended v5.2 | 0 | 1/1, 1/1 | Works in every mode, same lists as under EEex. |
 | Tactics Remix 8.2 | 60 (Concentration) | 1/1, 1/1 | Works: its concentration function is called as under EEex. |
 | Skills and Abilities | 11 20 50 60 120 160 | 6/6, 6/6 | Installs and loads. |
+| Skills and Abilities (Favored Soul) | 490 | 1/1, 1/1 | Works (IEX 0.6.2): its item class checks run as a native IEX hook. Needs IEX component 6 at install. |
+| Tactics Remix 9.4 | 58 62 | 2/2 on Linux | Works (IEX 0.6.2): its AI triggers evaluate in combat, no Lua error. |
+| Enhanced Powergaming Scripts 19.0 | 14 | 1/1 on Linux | Works (IEX 0.6.2): the party script fights with its Lua triggers. |
+| morpheus-tweaks 4.5 | 7 (IE Subraces) | 1/1, 1/1 | Works with Infinity UI++ 1.4 and IEX's Race & Class screen (IEX 0.6.2). |
+| morpheus-tweaks 4.5 | 10 (Radiant and Negative Energy) | Linux, edited | Works once its `REQUIRE_COMPONENT ~EEex.tp2~ 1` line is changed to the `B3-EEex-Main` label check. #9 not supported yet. |
+| morpheus-tweaks 4.5 | 11 (Engine-Level Fixpack), 12 (Time Stop timers) | Wine, edited; Linux, probe | Native hook points (IEX 0.6.2). Same `REQUIRE_COMPONENT` edit needed. Windows: all fixes but M_MOBLND's footprint sight. Linux: Simulacrum spellbook, NPC level table, weapon hand and Time Stop not ported yet. See [MORPHEUS_FIXPACK.md](https://github.com/sad0/IEX/blob/main/docs/MORPHEUS_FIXPACK.md). |
 | StickLuaFunctions v0.11.0 | 0 | 1/1, 1/1 | 18 of its 24 engine hooks run natively. Not yet: the 6 backstab hooks, and its melee listener (`EEex_Opcode_Hook_OnAfterSwingCheckedOp248`). |
 | BG Pathfinding Redux | 0 | 1/1, 1/1 | Allied pass-through runs natively ([FEATURES.md](FEATURES.md#bg-pathfinding-redux-native)); the mod's other options not yet. |
 | BuffBot 1.12.1 | 1, 0 | 2/2, 2/2 | Works: its own test suite gives 812 pass / 0 fail / 12 warnings, as under EEex; buffs cast the same. Needs IEX component 2. Its window border (`EEex.DrawSlicedRect`) is not drawn. |
