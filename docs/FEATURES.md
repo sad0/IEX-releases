@@ -167,17 +167,27 @@ there is no sorcerer with mage or bard, and no shaman with cleric, druid, paladi
 
 - **Install**: WeiDU component 4 of `IEX/IEX.tp2`, "Multiclasses". It copies `IEXMULTI.2DA` (the class table), adds
   the classes to `CLASS.IDS` and their names and descriptions to `CLASTEXT.2DA` (English).
-- **Creation**: the class screen gets a **Multiclass** button. Pick 2 or 3 classes, then one kit per class. The
-  creation goes on with the steps of every part (spells of each book, hated race, thief skills...).
+- **Creation**: IEX's **Race & Class** screen replaces the race screen: race, 1 to 3 of the 11 base classes, kits
+  grouped by class, alignment, description. Done goes straight to the abilities screen. With Infinity UI++ it has
+  UI++'s look and layout, with the game's UI the game's look. One class gives the game's class and its kit; the
+  classes of a game multiclass give that class (fighter + mage = the game's Fighter/Mage, no kit); any other
+  combination gives the IEX class, one kit per class. Classes that cannot join the picks are grey. Alignments: those
+  every class and kit picked allows; when none fits them all (paladin + druid), the most virtuous one any of them
+  allows is given (lawful good, neutral good, chaotic good, lawful neutral...) and a red line says so. The creation
+  goes on with the steps of every part (spells of each book, hated race, thief skills...). The record screen names
+  each part's kit.
+
+  ![IEX Race & Class screen with Infinity UI++](img/iex-0.5.1-race-class-infinity-ui.png)
 - **Rules**: saving throws and THAC0 are the best of the parts, hit points and experience follow the vanilla
   multiclass rules, each part gets its class abilities, bard song, monk fists, turn undead, fallen paladin or ranger,
   action bar buttons. Class tables (THIEFSKL, CLASTHAC, PROFSMAX...) without a row for the class are answered from the
   parts' rows; a mod's own row wins.
 - **Races**: a race takes a multiclass when it takes each part and every vanilla multiclass made of its parts. Humans
-  take none, as in the vanilla game; paladin and monk combinations need the "every race" option.
+  take none, as in the vanilla game; paladin and monk combinations need the Free Races option ([Free rules](#free-rules)).
 - **Options** (IEX options screen, tab **Multiclasses**; all off by default, vanilla rules):
   `'IEX','Multiclass Weapon Proficiencies','1'` best of the parts; `'IEX','Multiclass Item Usability','1'` an item is
-  usable if one part can use it; `'IEX','Multiclass Races','1'` every race takes every class.
+  usable if one part can use it; `'IEX','Multiclass Races','1'` every race takes every class (Free Races, see
+  [Free rules](#free-rules)).
   `'IEX','Multiclass','0'` turns the feature off (restart needed); environment variable `IEX_MULTICLASS=0` / `1`.
 - **Class IDs**: 124 classes have a fixed ID; the others get a free ID the first time a game uses them (kept in the
   save). Scripts and mods should name the class: `IEX_Multiclass_IdOf("FIGHTER_PALADIN_MONK")`.
@@ -202,6 +212,32 @@ options screen, tab **Multiclasses**, or `Baldur.lua`.
   new one passes its level. Excluded, as for multiclasses: sorcerer with mage or bard, shaman with cleric, druid,
   paladin or ranger. A mage who becomes a bard, or a bard who becomes a mage, keeps the wizard book. Kits the vanilla
   game never lets dual-class (Dwarven Defender, Barbarian, Wild Mage, kits added by mods without a DUALCLAS row) can.
+
+Tested on Linux and on Windows under Wine.
+
+## Free rules
+
+Options of the multiclass module, all **off by default**: IEX does not change the game's rules unless asked. IEX
+options screen, tab **Multiclasses**, or `Baldur.lua`. They only lift the game's limits; no value is invented.
+
+- **Free Races** (`'IEX','Multiclass Races','1'`): no race limit. Every race takes every class, kit and multiclass the
+  game lists (humans included) and every race may dual-class. Requested by Endarire.
+- **No Ability Minimums** (`'IEX','No Ability Minimums','1'`): no class, kit or race minimum at creation (any score
+  from 3) and none to dual-class. Race maximums stay. Requested by megrimlock.
+- **No Alignment Limits** (`'IEX','No Alignment Limits','1'`): every class and kit allows every alignment, at creation
+  and when dual-classing. WeiDU component 5 "Free alignments" does the same in the game files (`ALIGNMNT.2DA`).
+- **No Reputation Fall** (`'IEX','No Reputation Fall','1'`): low reputation no longer makes a paladin or ranger fall.
+  Falls from the story (scripts, dialogs) are unchanged.
+- **Fighter Multiclass Weapons** (`'IEX','Fighter Multiclass Weapons','1'`): a multiclass with a fighter part reaches
+  the single-class fighter's weapon proficiency maximum (5 stars instead of 2). Fighting styles are unchanged: the
+  game gives no class a third star there.
+- **Extended Dual Class** (`'IEX','Extended Dual Class','1'`): a two-class creature (vanilla or IEX multiclass, or a
+  dual-class) takes a third class, and a single class can dual-class into a two-class class (it becomes the IEX
+  three-class class). Three classes at most. Each old class comes back on its own once the highest new class passes
+  its level. The usual checks stay (level 2+, minimums, alignment, humans only) unless the options above lift them.
+  Requested by Endarire. Known limits: into a two-class class, one spell panel at that level (the second spell class
+  learns its spells at its next level) and no Kit button; the game's three-class multiclasses (Fighter/Mage/Thief,
+  Fighter/Mage/Cleric) are not offered.
 
 Tested on Linux and on Windows under Wine.
 
@@ -393,6 +429,11 @@ IEX has the options screen EEex mods register their tabs in (`EEex_Options_*`), 
 | IEX | Multiclass Races | 0 | Multiclasses |
 | IEX | Free Kits | 0 | [Free kits](#free-kits-and-free-dual-class) |
 | IEX | Free Dual Class | 0 | [Free dual class](#free-kits-and-free-dual-class) |
+| IEX | No Ability Minimums | 0 | [Free rules](#free-rules) |
+| IEX | No Alignment Limits | 0 | [Free rules](#free-rules) |
+| IEX | No Reputation Fall | 0 | [Free rules](#free-rules) |
+| IEX | Fighter Multiclass Weapons | 0 | [Free rules](#free-rules) |
+| IEX | Extended Dual Class | 0 | [Free rules](#free-rules) |
 | EEex | Uncap FPS | 1 | Frame rate |
 | EEex | VSync Enabled | 1 | Frame rate |
 | EEex | Uncap FPS Limit Enabled | 0 | Frame rate |

@@ -2,6 +2,53 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.0 (2026-12-08)
+
+New:
+
+- **IEX Race & Class screen** (Windows + Linux, with the Multiclasses component): when the multiclass module is on,
+  IEX's own screen replaces the race screen at character creation. Columns: race, 1 to 3 of the 11 base classes,
+  kits grouped by class, alignment, description; Done goes straight to the abilities screen. With Infinity UI++ it
+  uses UI++'s look and layout, with the game's UI the game's look. One class gives the game's class and its kit; the
+  classes of one of the game's multiclasses give that class (fighter + mage = the game's Fighter/Mage); any other
+  combination gives the IEX class with one kit per class. Alignments follow the game's rules for every class and kit
+  picked; when no alignment fits them all (paladin + druid), the character is still made with the most virtuous one
+  any of them allows (lawful good first), and a red line says so. Classes that cannot join the picks are greyed.
+  This replaces the 0.5.0 Multiclass button and fixes character creation with Infinity UI++ (reported by
+  twicetested.444). See [docs/FEATURES.md](docs/FEATURES.md#multiclasses).
+- **Record screen**: each class line of an IEX multiclass names that class's kit (Kensai, Sorcerer, Assassin), as
+  the game does for its own multiclasses.
+- **Free rules** (options, all off by default; tab **Multiclasses** of the IEX options screen, or `Baldur.lua`
+  `[IEX]`). They only lift the game's limits, they invent no value:
+  - **Free Races** (`'Multiclass Races'`) now lifts every race limit: every race takes every class, kit and
+    multiclass the game lists (humans included), and every race may dual-class. Requested by Endarire.
+  - **No Ability Minimums** (`'No Ability Minimums'`): no class, kit or race minimum at creation (any score from 3),
+    none to dual-class. Race maximums stay. Requested by megrimlock.
+  - **No Alignment Limits** (`'No Alignment Limits'`): every class and kit allows every alignment, at creation and
+    when dual-classing.
+  - **No Reputation Fall** (`'No Reputation Fall'`): low reputation no longer makes a paladin or ranger fall. Story
+    falls are unchanged.
+  - **Fighter Multiclass Weapons** (`'Fighter Multiclass Weapons'`): a multiclass with a fighter part reaches the
+    single-class fighter's weapon proficiency maximum (5 stars instead of 2). Fighting styles are unchanged.
+  - **Extended Dual Class** (`'Extended Dual Class'`): a two-class creature (multiclass or dual-class) takes a third
+    class, and a single class can dual-class into a two-class class. Three classes at most; each old class comes back
+    on its own. Requested by Endarire.
+  See [docs/FEATURES.md](docs/FEATURES.md#free-rules).
+- **Free alignments** (new WeiDU component 5, not installed unless picked): every alignment for every class and kit,
+  single classes included, by setting every `ALIGNMNT.2DA` cell to 1. Same effect as the No Alignment Limits option,
+  but in the game files.
+
+Fixed:
+
+- IEX multiclasses only levelled one class on Windows (bug present in 0.5.0).
+
+Known limits: dual-classing into a two-class class gives one spell panel at that level (the second spell class
+learns its spells at its next level) and no Kit button; the game's three-class multiclasses (Fighter/Mage/Thief,
+Fighter/Mage/Cleric) are not offered as extended dual-class targets.
+
+Not tested yet, share your results: the Windows build on a real Windows PC (tested under Wine); EET; the new screen
+with other UI mods than Infinity UI++.
+
 ## 0.5.0 (2026-12-05)
 
 New:

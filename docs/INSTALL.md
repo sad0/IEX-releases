@@ -28,6 +28,7 @@ is the same.
 | 1 | EEex-compatible data tables and script IDS | Only to update an old IEX core install that was made before these tables existed. Component 0 already includes it. |
 | 2 | Lua io, os and bit libraries for mods (EEex LuaJIT mode) | When a mod asks for EEex's LuaJIT mode, e.g. BuffBot and EEex Remote Console. |
 | 4 | Multiclasses (2 or 3 base classes, one kit per class) | To play the new multiclasses (and the Free Kits / Free Dual Class options' full lists). See [FEATURES.md](FEATURES.md#multiclasses). |
+| 5 | Free alignments (any alignment for every class and kit) | Only if you want every class and kit to allow every alignment in the game files. The No Alignment Limits option does the same without changing files. See [FEATURES.md](FEATURES.md#free-rules). |
 
 Component 0 also writes `InfinityLoader.ini` in the game folder if there is none (IEX's own settings file, in the
 format EEex mods read), and copies the IEX options screen into `override/`.
