@@ -2,6 +2,22 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.1 (2026-12-08)
+
+### New
+- **Projectile mutators (EEex opcode 408)**, Linux + Windows: opcode 408 tables (`typeMutator` / `projectileMutator` / `effectMutator` with the documented context), `EEex_Projectile_RegisterGlobalMutator`, `EEex_Projectile_GetType` / `EEex_Projectile_IsOfType` (and `projectile:getType()` / `:isOfType()`). OlvynSpells' 3E metamagic (component 1100) now works: before, IEX loaded opcode 408 but ran nothing. Nothing changes unless a mod uses opcode 408 or a global mutator. Reported by Endarire. Docs: docs/LUA_API.md (Projectile mutators).
+  - Tested in game: OlvynSpells 2.6.0 unmodified installs component 1100; Maximize + Magic Missile works on the Windows build (under Wine). On Linux, OlvynSpells' own Lua reads creature data at Windows-only offsets, so its metamagic does not work there (IEX's part does).
+- **Extra dice and caster level by school / arcane-divine combo**, Linux + Windows. Nothing changes until a mod sets the new stats (all 0 by default); they are set like any extended stat, with opcode 401 (the installer adds the STATS.IDS / X-STATS.2DA rows). Requested by Endarire.
+  - Dice, D&D 5e style: `IEX_ATTACK_ADVANTAGE` / `IEX_ATTACK_DISADVANTAGE`, `IEX_DEFENSE_DISADVANTAGE` (on the target, Blur style), `IEX_SAVE_ADVANTAGE` / `IEX_SAVE_DISADVANTAGE` (0 to 4 extra d20s, best or worst kept; advantage and disadvantage cancel out), `IEX_ATTACK_BONUS_DIE` / `IEX_SAVE_BONUS_DIE` (+1dN, negative = -1dN; the attack die never makes a critical). Lua: `saveRoll` value point, `doubleCritical` event (a hit with two natural 20s on advantage dice), `IEX_RollDice(count, sides [, keep])`, `IEX_Features.diceRolls`. Docs: [DICE_ROLLS.md](https://github.com/sad0/IEX/blob/main/docs/DICE_ROLLS.md).
+  - Caster level: `IEX_CASTER_LEVEL_<school>` for the 10 schools (ABJURATION ... WILD_MAGIC) adds to the caster level of that school's spells. Arcane / divine combo: with `IEX_COMBO_ROUNDS` set, a priest spell cast within that many rounds of a wizard spell (or the reverse) gets `IEX_COMBO_CASTER_LEVEL`, `IEX_COMBO_SAVE_PENALTY` (harder saves for its targets) and `IEX_COMBO_CASTING_SPEED`. Lua: `casterLevel` value point, `spellCombo` event, `IEX_Features.casting`. Docs: [CASTER_LEVEL_SCHOOLS.md](https://github.com/sad0/IEX/blob/main/docs/CASTER_LEVEL_SCHOOLS.md).
+  - Tested in game on Linux and Wine.
+
+### Fixed
+- **Opcode 214 (Select Spell) with parameter 2 = 3**, the EEex "from Lua" mode, now works. Before, the game treated it like the vanilla mode and offered every known wizard spell, castable without limit (Artisan's Kitpack "Modal Abilities Menu (EEex)"). Reported by twicetested.444.
+- `EEex_Utility_MutateItr` now passes the original values on (it was an alias of `ApplyItr`, so mod iterators whose function returns nothing stopped at once).
+
+Tested in game on Linux and Wine (Artisan's modal menu, also with Infinity UI++ 1.4 + Bubb's Spell Menu Extended 5.2). Not tested: EET, a real Windows PC, weapon / ranged-attack projectile sources.
+
 ## 0.6.0 (2026-12-08)
 
 New:

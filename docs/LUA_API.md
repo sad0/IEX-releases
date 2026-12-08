@@ -8,7 +8,7 @@ IEX gives mods the EEex Lua API under the same names, plus a few `IEX_*` functio
    [frame rate](#frame-rate), [HD area tiles](#hd-area-tiles), [class spell lists](#class-spell-lists), [kits](#kits),
    [fog of war](#fog-of-war-viewers), [object ids](#object-ids), [creature UUIDs](#creature-uuids), [item charges](#item-charges-and-item-use),
    [damage listener](#damage-dealt-listener), [critical hit stats](#critical-hit-stats), [caster level](#cumulative-caster-level), [Pathfinding Redux](#pathfinding-redux),
-   [native hook points](#native-hook-points), [network bridge](#loopback-network-bridge), [utilities](#utilities)
+   [projectile mutators](#projectile-mutators), [native hook points](#native-hook-points), [network bridge](#loopback-network-bridge), [utilities](#utilities)
 
 Engine objects (sprites, areas, effects...) are userdata with the same field names as under EEex. Numbers are
 integers unless said otherwise. All listeners run under `pcall`: an error is logged to `IEX.log` (repeated errors at
@@ -285,6 +285,38 @@ with opcode 401; see [FEATURES.md](FEATURES.md#critical-hit-stats). Read them wi
 
 When the policy is on, IEX sets `MRIP_DispatchLoaded = true` and `MRIP_CompatibilityStatus = { supported = true,
 provider = 'IEX native' }`, so the mod's own loader steps aside.
+
+## Projectile mutators
+
+IEX 0.6.1+. EEex's opcode 408 (Projectile Mutator) and global projectile mutators: Lua tables that change a
+projectile while the engine builds it, and the effects it carries. OlvynSpells' 3E metamagic (component 1100) is built
+on them. Behaviour follows the EEex documentation of the Projectile functions.
+
+```lua
+PROJ_EXAMPLE = {
+    typeMutator = function(context)
+        if context.projectileType == 71 then return 3 end   -- turn this projectile type into another
+    end,
+}
+EEex_Projectile_RegisterGlobalMutator('PROJ_EXAMPLE')
+```
+
+| Name | What it does |
+|---|---|
+| `EEex_Projectile_RegisterGlobalMutator(name)` | `name` is a global table run for every decode, with `originatingEffect = nil` |
+| opcode 408, resource `NAME` | the global table `NAME` runs for every projectile the creature carrying the effect decodes, with that effect as `originatingEffect` |
+| `typeMutator(context)` | before the decode: `decodeSource`, `originatingEffect`, `originatingSprite`, `projectileType` (the value the engine passes, PROJECTL.IDS + 1); a number returned replaces the type |
+| `projectileMutator(context)` | after the decode: `decodeSource`, `originatingEffect`, `originatingSprite`, `projectile` |
+| `effectMutator(context)` | before an effect is added to the projectile: `addEffectSource`, `effect`, `originatingEffect`, `originatingSprite`, `projectile` |
+| `EEex_Projectile_GetType(p)` / `p:getType()` | `EEex_Projectile_Type` value of the projectile's class (its nearest listed ancestor for classes the list does not name, `Unknown` if the class is not known) |
+| `EEex_Projectile_IsOfType(p, t)` / `p:isOfType(t)` | true if the class is `t` or derives from it |
+| `IEX_ProjectileAddEffect(p, e)` | the engine's `CProjectile::AddEffect`, without running the effect mutators |
+| `IEX_ProjectileMutatorInfo()` | counters: hooked sites, decodes, Lua dispatches |
+
+Globals run first, then the opcode 408 effects of the creature (timed list, then equipped list). An error in a
+mutator is written to IEX.log and the other mutators still run.
+
+Tested on Windows (under Wine) and Linux. Not tested yet: weapon and ranged-attack projectile sources, EET.
 
 ## Native hook points
 
