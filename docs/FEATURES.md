@@ -97,10 +97,12 @@ Opcode 191 (casting level bonus) normally sets the wizard or priest casting leve
 the last effect applied wins (a -1 curse can wipe out a +3 item). With IEX each opcode 191 effect adds its value: two
 +1 give +2, +3 and -1 give +2. A single effect behaves as before.
 
-- On by default. `Baldur.lua` `SetPrivateProfileString('IEX','Cumulative Caster Level','0')` turns it off (restart
-  needed; also on the Engine Fixes tab of the IEX options screen). Environment variable
+- Off by default since 0.6.3 (it changes a game rule). `Baldur.lua`
+  `SetPrivateProfileString('IEX','Cumulative Caster Level','1')` turns it on (restart needed; also on the Engine
+  Fixes tab of the IEX options screen). Environment variable
   `IEX_CUMULATIVE_CASTER_LEVEL=0` / `1` for tests.
-- `IEX.log`: `Cumulative caster level: waiting for the first opcode 191 effect`, then `... on (op191 effects add up)`.
+- `IEX.log`: off: `Cumulative caster level: off ...`; on: `Cumulative caster level: waiting for the first opcode 191
+  effect`, then `... on (op191 effects add up)`.
 
 Tested on Windows (under Wine) and Linux: two +1 effects give a bonus of 2.
 
@@ -169,9 +171,10 @@ there is no sorcerer with mage or bard, and no shaman with cleric, druid, paladi
   the classes to `CLASS.IDS` and their names and descriptions to `CLASTEXT.2DA` (English).
 - **Creation**: IEX's **Race & Class** screen replaces the race screen: race, 1 to 3 of the 11 base classes, kits
   grouped by class, alignment, description. Done goes straight to the abilities screen. With Infinity UI++ it has
-  UI++'s look and layout, with the game's UI the game's look. One class gives the game's class and its kit; the
-  classes of a game multiclass give that class (fighter + mage = the game's Fighter/Mage, no kit); any other
-  combination gives the IEX class, one kit per class. Classes that cannot join the picks are grey. Alignments: those
+  UI++'s look and layout, with lefreut's Enhanced UI (LeUI) LeUI's look (0.6.3), with the game's UI the game's look. One class gives the game's class and its kit; the
+  classes of a game multiclass give that class (fighter + mage = the game's Fighter/Mage); any other
+  combination gives the IEX class, one kit per class. The game's multiclasses also take one kit per class (0.6.3) and
+  stay the game's class for scripts and NPCs. Classes that cannot join the picks are grey. Alignments: those
   every class and kit picked allows; when none fits them all (paladin + druid), the most virtuous one any of them
   allows is given (lawful good, neutral good, chaotic good, lawful neutral...) and a red line says so. The creation
   goes on with the steps of every part (spells of each book, hated race, thief skills...). The record screen names
@@ -422,7 +425,7 @@ IEX has the options screen EEex mods register their tabs in (`EEex_Options_*`), 
 | IEX | Engine Fixes | 1 | [Engine fixes](#engine-fixes) |
 | IEX | Engine Fix `<name>` | 1 | Engine fixes (one key per fix) |
 | IEX | Unlimited Kits | 1 | [Unlimited kits](#unlimited-kits) |
-| IEX | Cumulative Caster Level | 1 | [Cumulative caster level](#cumulative-caster-level) |
+| IEX | Cumulative Caster Level | 0 | [Cumulative caster level](#cumulative-caster-level) |
 | IEX | Multiclass | 1 | [Multiclasses](#multiclasses) (needs WeiDU component 4) |
 | IEX | Multiclass Weapon Proficiencies | 0 | Multiclasses |
 | IEX | Multiclass Item Usability | 0 | Multiclasses |

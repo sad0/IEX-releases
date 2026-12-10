@@ -36,7 +36,7 @@ Linux is tested on a native desktop (KDE) since 0.4.3, and was tested under WSL2
   Requested by Endarire. See [docs/LUA_API.md](docs/LUA_API.md#item-charges-and-item-use).
 - **Damage dealt listener** (`IEX_Sprite_AddDamageListener`). Requested by Endarire. See
   [docs/LUA_API.md](docs/LUA_API.md#damage-dealt-listener).
-- **Cumulative caster level**: opcode 191 bonuses add up (on by default). See
+- **Cumulative caster level**: opcode 191 bonuses add up (off by default since 0.6.3). See
   [docs/FEATURES.md](docs/FEATURES.md#cumulative-caster-level).
 
 Full list: [CHANGELOG.md](CHANGELOG.md).

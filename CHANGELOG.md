@@ -2,6 +2,30 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.3 (2026-12-10)
+
+Mostly for morpheus562's Skills and Abilities (Favored Soul on IEX's Race & Class screen, the Warlock's class rules, the 3.5 Edition feats), plus multiclass fixes. Nothing changes for games without those mods, except the caster level option below.
+
+### New
+- **Skills and Abilities 3.5 Edition feats (#600)**, Linux + Windows: the feat system installs and runs under IEX with [0006-sa-feats-iex.patch](https://github.com/sad0/IEX/blob/main/tools/morpheus/0006-sa-feats-iex.patch) (needs IEX component 6). Point Blank Shot, Empower Spell, Hamstring, Lingering Song, the level-up feat picker and Epic abilities run on native IEX points. Cleave / Great Cleave stay off (no native version yet). New `EEex_DoFile`, `IEX_CreateChar_CompleteHLA`, `IEX_EffectDice_Effect`. Requested by morpheus562. Docs: [SA_FEATS.md](https://github.com/sad0/IEX/blob/main/docs/SA_FEATS.md).
+- **Race & Class choices for mod classes**, Linux + Windows (multiclasses on): `IEX_RaceClass_AddChoice{...}` adds a row under a base class on IEX's Race & Class screen (game UI, Infinity UI++, LeUI), alone or as a part of a multiclass. Skills and Abilities' Favored Soul uses it with [0005-favored-soul-iex-race-class-choice.patch](https://github.com/sad0/IEX/blob/main/tools/morpheus/0005-favored-soul-iex-race-class-choice.patch). Requested by morpheus562. Docs: [MODDERS.md](docs/MODDERS.md#race--class-choices).
+- **Career rules**, Linux + Windows (multiclasses on): `IEX_Career_Set(sprite, slot, {xp, thac0, attacks, symbol})` gives one career of one character its own XP, THAC0, warrior attack and HLA rows (Skills and Abilities' Warlock: Mage XP, Cleric THAC0, no warrior attacks; its Fighter part keeps its own). Saved with the creature. Off unless a mod sets rules. Requested by morpheus562. Docs: [MODDERS.md](docs/MODDERS.md#career-rules).
+- **High-level abilities picked**: `IEX_Sprite_GetSelectedHLAs(sprite)` and the EEex field `sprite.m_lstSelectedLevelUpAbilities` (read-only). Filled when Done ends the level-up (or the creation). Requested by morpheus562.
+- **Multiclass creation with lefreut's Enhanced UI (LeUI)**: with LeUI installed (BG2EE, BG1EE or SoD skin), IEX's Race & Class screen uses LeUI's look.
+- **Kits for the game's own multiclasses**: Fighter/Mage, Mage/Thief and the 8 others get one kit per class on IEX's Race & Class screen, and stay the game's class (scripts and NPCs still see a Fighter/Mage). Reported by Crack Baby.
+- **Mods' multiclass kits in 3-class combos**: a kit a mod gives one of the game's multiclasses (Artisan's Arcane Trickster for Mage/Thief) can be taken by any IEX class holding those classes, with a normal kit for the third. Suggested by Crack Baby.
+- EEex names Skills and Abilities needed: `m_pEngineCreateChar.m_nGameSprite` (the character being made), `m_nCurrentStep`, `m_nExtraSpells`, `m_nExtraSkillPoints`, `m_nCurrentSpellLevelChoice(Max)`, `m_nSelectedSpecialistSpells`, the level-up / HLA picker fields; `sprite:getCasterLevelForSpell`, `CInfGame:SelectToolbar`; lists' `RemoveHead()` / `AddTail()`; `m_derivedStats.m_nProficiency<Weapon>`; memorized spell levels of `CDerivedStats`; `m_knownSpellsInnate` as a one-entry array.
+
+### Changed
+- **Cumulative Caster Level (op191) is now off by default**: stacking op191 bonuses changes a game rule, and IEX keeps the game rules unless an option is on (it was on since 0.4.3). Turn it on in the IEX options, Engine Fixes tab, or with Baldur.lua `SetPrivateProfileString('IEX','Cumulative Caster Level','1')`. Docs: [FEATURES.md](docs/FEATURES.md#cumulative-caster-level).
+
+### Fixed
+- **IEX multiclasses stopped at 983,333 XP per class** (2,950,000 in all), so they never reached high level abilities, even in Throne of Bhaal. An IEX class now has the XP cap of its parts' rows (8,000,000 in all with ToB), at most the campaign cap. Reported by Crack Baby.
+- **IEX multiclasses got high level abilities from their first class only**: they now get them like the game's multiclasses, the picks of every class and one list of every class's abilities (kits included).
+- Multiclass creation: a class with a Mage or Sorcerer part but no wizard kit no longer gets one extra wizard spell per level from another part's kit.
+
+Tested in game on Linux and Wine (BG2EE 2.7.3): on fresh installs from these zips with Skills and Abilities #490 + #300 + #600 (patched), Favored Soul creation and the feats (level-up, Epic); on the same code before packaging, Infinity UI++, career rules (creation, level-up, reload), class groups, combat feats, feats saved and reloaded, the HLA list after a real HLA pick. Not tested: a real Windows PC, EET, morpheus562's unreleased Warlock files (tested with our own class rules). Known: Epic abilities picked at character creation (a game started at high level) are granted, but Skills and Abilities does not keep the feat choices (the mod's own check; also expected under EEex, not confirmed).
+
 ## 0.6.2 (2026-12-09)
 
 For morpheus562's mods: his Skills and Abilities, Tactics Remix, Enhanced Powergaming Scripts and morpheus-tweaks
