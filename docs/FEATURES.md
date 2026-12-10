@@ -340,6 +340,48 @@ Also in the Lua layer (always on):
 - **No crash from early messages**: a mod that displays a message before a game exists (start-up, main menu)
   crashed the engine. The text now goes to `IEX.log` instead.
 
+## Unlimited summons
+
+Since 0.6.4, Windows and Linux, both **off by default** (they change a game rule):
+
+- **Unlimited Summons**: party summons (opcodes 67, 127 and 331: Animate Dead, Monster Summoning, Conjure Elemental...)
+  are no longer stopped at the SUMMLIMT.2DA `NORMAL` limit (5 in the game, "You cannot summon any more creatures.").
+- **Unlimited Celestial Summons**: more than one deva / planetar at a time (`CELESTIAL` row). Other summons still
+  follow Unlimited Summons.
+
+Enemies were never limited. Turn them on in the options screen (Engine Fixes tab), with Baldur.lua
+`SetPrivateProfileString('IEX','Unlimited Summons','1')` / `SetPrivateProfileString('IEX','Unlimited Celestial Summons','1')`,
+or the environment variables `IEX_UNLIMITED_SUMMONS=1` / `IEX_UNLIMITED_CELESTIAL_SUMMONS=1`. Lua:
+`IEX_Features.unlimitedSummons` / `.unlimitedCelestialSummons`, `IEX_SummonLimit()`.
+
+## Remove XP cap
+
+Since 0.6.4, Windows and Linux, **off by default** (it changes a game rule). On, no class has an experience cap:
+single classes, the game's multiclasses and IEX multiclasses alike. The result is the same as Tweaks Anthology's
+"Remove XP cap", but done at run time: no table is written. A save's XP is not cut back on load. Levels still come
+from XPLEVEL.2DA (40 levels in the game's table); for higher levels a mod must extend it. With Tweaks' component
+installed the option adds nothing more.
+
+Turn it on in the options screen (Engine Fixes tab), with Baldur.lua `SetPrivateProfileString('IEX','Remove XP Cap','1')`
+or `IEX_REMOVE_XP_CAP=1`. Lua: `IEX_Features.removeXPCap`, `IEX_XPCap()`.
+
+## Customizable action bar
+
+Since 0.6.4, Windows and Linux, **off by default**: Options > Multiclasses > Customizable Action Bar, or Baldur.lua
+`SetPrivateProfileString('IEX','Custom Action Bar','1')`. Any class.
+
+- **Shift + right click** on one of the six buttons after Talk (the two quick weapons and the four class buttons) puts
+  the next button of the character's own set there, **Ctrl + right click** the previous one.
+- **Shift or Ctrl + right click on Talk** puts the character's bar back to its default.
+- The set: the buttons of the character's own bar, the class buttons it has elsewhere (Thieving of the game's
+  Cleric/Thief, the extra buttons of an IEX class), the quick spells of a caster, the quick weapons. A character never
+  gets a button its class does not have: the game's rules do not change.
+- Kept per character, saved with the game.
+
+IEX multiclasses with more class buttons than slots (Cleric/Mage/Thief, Thief/Bard, Paladin/Thief... 26 classes)
+keep all of them even with the option off: as on the game's Cleric/Thief bar, Thieving gives way and goes to quick
+item slot 3.
+
 ## BG Pathfinding Redux, native
 
 BG Pathfinding Redux (by Zach Hopkins) lets party members and other allies walk through one another; walls, doors,
@@ -426,6 +468,10 @@ IEX has the options screen EEex mods register their tabs in (`EEex_Options_*`), 
 | IEX | Engine Fix `<name>` | 1 | Engine fixes (one key per fix) |
 | IEX | Unlimited Kits | 1 | [Unlimited kits](#unlimited-kits) |
 | IEX | Cumulative Caster Level | 0 | [Cumulative caster level](#cumulative-caster-level) |
+| IEX | Unlimited Summons | 0 | [Unlimited summons](#unlimited-summons) |
+| IEX | Unlimited Celestial Summons | 0 | [Unlimited summons](#unlimited-summons) |
+| IEX | Remove XP Cap | 0 | [Remove XP cap](#remove-xp-cap) |
+| IEX | Custom Action Bar | 0 | [Customizable action bar](#customizable-action-bar) |
 | IEX | Multiclass | 1 | [Multiclasses](#multiclasses) (needs WeiDU component 4) |
 | IEX | Multiclass Weapon Proficiencies | 0 | Multiclasses |
 | IEX | Multiclass Item Usability | 0 | Multiclasses |
