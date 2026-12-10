@@ -365,6 +365,21 @@ installed the option adds nothing more.
 Turn it on in the options screen (Engine Fixes tab), with Baldur.lua `SetPrivateProfileString('IEX','Remove XP Cap','1')`
 or `IEX_REMOVE_XP_CAP=1`. Lua: `IEX_Features.removeXPCap`, `IEX_XPCap()`.
 
+## Extra spell levels
+
+Since 0.6.4, Windows and Linux, **off by default**: Baldur.lua `SetPrivateProfileString('IEX','Extra Spell Levels','1')`.
+For mods: IEX adds no spells. Wizard levels 10+ and priest levels 8+ are kept for each creature and in saves; the
+books show them, memorize and unmemorize; resting refills them; their spells are cast from the action bar. **A save in
+which a creature uses these levels needs IEX.** Modders: [MODDERS.md](MODDERS.md#extra-spell-levels-wizard-10-priest-8).
+
+- **HLA spells on a level of their own** (WeiDU components 7 or 8, not installed by default): high level ability spells
+  picked at level-up go to wizard level 10 / priest level 8. Component 7: slots continue the class tables; component 8:
+  one slot for each HLA spell picked. HLA spells picked before the install stay on levels 9 / 7.
+- **Spell Book Arrows** (Baldur.lua `SetPrivateProfileString('IEX','Spell Book Arrows','1')`, off by default): the
+  level tabs give way to a "Spell level X" label between arrows, so a book can show any number of levels.
+
+Idea from twicetested.444.
+
 ## Customizable action bar
 
 Since 0.6.4, Windows and Linux, **off by default**: Options > Multiclasses > Customizable Action Bar, or Baldur.lua
