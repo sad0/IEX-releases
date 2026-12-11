@@ -372,9 +372,20 @@ For mods: IEX adds no spells. Wizard levels 10+ and priest levels 8+ are kept fo
 books show them, memorize and unmemorize; resting refills them; their spells are cast from the action bar. **A save in
 which a creature uses these levels needs IEX.** Modders: [MODDERS.md](MODDERS.md#extra-spell-levels-wizard-10-priest-8).
 
-- **HLA spells on a level of their own** (WeiDU components 7 or 8, not installed by default): high level ability spells
-  picked at level-up go to wizard level 10 / priest level 8. Component 7: slots continue the class tables; component 8:
-  one slot for each HLA spell picked. HLA spells picked before the install stay on levels 9 / 7.
+Since 0.6.5 these are real spell levels: scrolls (opcode 147), `AddSpecialAbility` and WeiDU `ADD_KNOWN_SPELL` learn a
+spell of level 10+ / 8+ on its own level; priests learn their class spells of these levels, sorcerers and shamans pick
+them at level-up; the spell level protections (op102 / op199 / op200 / op201 / op259) stop them at their own level;
+SPWI / SPPR spells of level 10+ get spell numbers (SPWI1001 = 21001). The books of LeUI and Infinity UI++ show them too.
+
+- **HLA spells on a level of their own** (WeiDU group "HLA spells: level and slots", not installed by default): high
+  level ability spells picked at level-up go to wizard level 10 / priest level 8, and their SPL header says that level.
+  Component 7: slots continue the class tables; component 8: one slot for each HLA spell picked; component 15 (since
+  0.6.5): a repeatable HLA "Epic Spell Slot" (up to 5 picks, full casters and their multiclasses) gives one slot of
+  wizard 10 / priest 8 per pick. HLA spells picked before the install stay on levels 9 / 7.
+- **Spell slot progression** (WeiDU group "Spell slot progression (full casters)", components 9-14, since 0.6.5, not
+  installed by default): the slot tables of wizards, sorcerers, dragon disciples, clerics, druids and shamans go on past
+  wizard 9 / priest 7, each new level following the table's own pace. Choose how far: as far as the tables go, wizard
+  10, 12, 15, 20 (priest 8, 10, 13, 18), or type a level. Turns Extra Spell Levels on.
 - **Spell Book Arrows** (Baldur.lua `SetPrivateProfileString('IEX','Spell Book Arrows','1')`, off by default): the
   level tabs give way to a "Spell level X" label between arrows, so a book can show any number of levels.
 

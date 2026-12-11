@@ -2,6 +2,25 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.5 (2026-12-11)
+
+Extra spell levels become real spell levels: learning, class spells, slot progression, spell numbers and protections, plus the LeUI and Infinity UI++ books. And a fix for the high level abilities of a kit in the game's multiclasses, reported by Crack Baby.
+
+### New
+- **Learning spells of level 10+ / 8+**, Linux + Windows, with Extra Spell Levels on: opcode 147 (scrolls), the `AddSpecialAbility` action and WeiDU `ADD_KNOWN_SPELL` put a wizard spell of SPL level 10+ / a priest spell of level 8+ on its own level (before, it was written past the engine's lists). A level past the IEXSPLVL.2DA maximum is refused. Docs: [MODDERS.md](https://github.com/sad0/IEX-releases/blob/main/docs/MODDERS.md#extra-spell-levels-wizard-10-priest-8).
+- **Class spells of levels 10+ / 8+**, Linux + Windows, with Extra Spell Levels on: priests learn their class spells of these levels on their own, as for levels 1-7; sorcerers and shamans pick them at level-up from SPLSRCKN / SPLSHMKN columns 10+ / 8+, capped to the spells that exist (none: no pick screen). Lists: `SPWI10nn` / `SPPR8nn` files or IEXSPLST.2DA rows. Stock UI, LeUI and Infinity UI++.
+- **Spell numbers for levels 10+**, Linux + Windows, with Extra Spell Levels on: SPWI / SPPR spells of level 10+ get numbers of their own (SPWI1001 = 21001, SPPR1203 = 11203) for SPELL.IDS, `Spell()`, `HaveSpell()` and the cast triggers. The resref forms (`SpellRES`...) still work.
+- **WeiDU group "Spell slot progression (full casters)"**, Linux + Windows, components 9-14, **not installed by default**: the slot tables of wizards, sorcerers, dragon disciples, clerics, druids and shamans go on past wizard 9 / priest 7, each new level following the table's own pace. Choose as far as the tables go, wizard 10, 12, 15, 20 (priest 8, 10, 13, 18) or type a level. Turns Extra Spell Levels on. WeiDU function `IEX_EXTEND_SPELL_TABLE` for mods. Docs: [FEATURES.md](https://github.com/sad0/IEX-releases/blob/main/docs/FEATURES.md#extra-spell-levels).
+- **"Epic Spell Slot" HLA**, Linux + Windows, WeiDU component 15 in the group "HLA spells: level and slots", **not installed by default**: a repeatable high level ability (up to 5 picks, full casters and their multiclasses) gives one slot of wizard level 10 / priest level 8 per pick, on top of the class tables' own slots there. Idea from twicetested.444.
+- **Extra spell levels with LeUI and Infinity UI++**, Linux + Windows: LeUI's side page button goes on to wizard 10 / priest 8; Infinity UI++ keeps its own book (its < > go past 9 / 7, its Memorized pane gets rows for the extra levels, memorize / unmemorize from its lists).
+
+### Changed
+- **Spell level protections and levels 10+**, with Extra Spell Levels on: a spell of SPL level 10+ is now stopped by the protections of its own level: op102 / op199 parameter 1, op200 / op201 / op259 parameter 2 = 10 or more (the engine ignored those values); Spell Turning, Deflection and Trap use up that many levels. Protections of levels 1-9 let it through. In 0.6.4 such a spell counted as level 9.
+- **HLA spells on their own level** (WeiDU components 7 / 8 / 15): the install also writes level 10 (wizard) / 8 (priest) in the HLA spells' SPL header, so they are real spells of that level.
+
+### Fixed
+- **High level abilities of a kit in the game's multiclasses** (Mage/Thief, Fighter/Thief, Fighter/Mage/Thief... with one kit per class): a Shadowdancer thief got the plain thief's traps instead of Shadow Twin, Shadow Maze and Shadow Form, since the game reads the multiclass's own list (LUMT0...) whatever the kits. A class whose kit has a list of its own (Shadowdancer, Swashbuckler, a mod's kit) now gets that kit's abilities in place of the class's, with no duplicates. IEX multiclasses (Cleric/Mage/Thief...) already did. Reported by Crack Baby.
+
 ## 0.6.4 (2026-12-10)
 
 Extra spell levels for mods (wizard 10+, priest 8+), Skills and Abilities' Warlock under IEX, and new options, all off by default: unlimited summons, no XP cap, a customizable action bar. Plus multiclass fixes reported by Crack Baby.
