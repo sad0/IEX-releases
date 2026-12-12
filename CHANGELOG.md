@@ -2,6 +2,21 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.6 (2026-12-12)
+
+SadoEE's Faceless and respec work under IEX again (issue #1), Skills and Abilities' Cleave / Great Cleave and enemy Power Attack / Rapid Shot run natively, and extended stats are seen by the engine's own stat checks.
+
+### New
+- **Skills and Abilities: Cleave / Great Cleave**, Linux + Windows: the feats no longer turn themselves off under IEX. Needs the small mod patch [0008-sa-cleave-iex.patch](https://github.com/sad0/IEX/blob/main/tools/morpheus/0008-sa-cleave-iex.patch). For modders: hook points `meleeWeaponDamage`, `damageApplyBefore`, `damageApplyAfter`; `IEX_Sprite_WeaponStrike`, `IEX_Sprite_WeaponImmune`, `EEex.IsImmuneToWeapon`; Lua `CMessageAddEffect` messages reach the engine. Docs: [SA_FEATS.md](https://github.com/sad0/IEX/blob/main/docs/SA_FEATS.md).
+- **Skills and Abilities: enemy Power Attack / Rapid Shot**, Linux + Windows: `EEex.CanAttackWithLeftHand` and `EEex.GetWeaponHitChance` fix the Lua error `MOF_EnemyModes.lua:161` when S&A enemies fight.
+
+### Fixed
+- **Extended stats (opcode 401) in script and dialogue checks**, Linux + Windows: `CheckStat`, `CheckStatGT` and `CheckStatLT` read 0 for every X-STATS.2DA stat under IEX, so a mod checking such a stat in a dialogue or script failed: Shadow Magic's `IS_SHADOW_ADEPT` (Kryn Darkflame's shop) is the reported case. IEX now hooks the engine's own stat read, so every engine path sees extended stats: script and dialogue triggers, TOKENTXT.2DA tokens, SPLPROT.2DA rows (opcodes 318 / 324 / 326), `IEX_GetStat`. Reported by twicetested.444 and Crack Baby.
+- **SadoEE Faceless and respec did nothing** ("EEex_Read: null address (0x770)" in IEX.log), Linux + Windows: `EEex_UDToPtr` / `EEex_PtrToUD` / `EEex_UDEqual` gave 0 for the engine's own Lua objects (`createCharScreen`, `worldScreen`, `storeScreen`...). Their address is now read as under EEex, they can be passed to every IEX function taking an engine object, and their fields can be read and written (`createCharScreen.m_nGameSprite`...). Fields SadoEE reads that IEX did not describe are added too (global creature list, world map, area statics). Reported by Summer201D ([issue #1](https://github.com/sad0/IEX/issues/1)).
+- **missing_api.txt** no longer lists SadoEE's engine patch calls (`EEex_JITNear`, `EEex_HookIntegrityWatchdog_*`: IEX runs those SadoEE components through its own native hooks) nor names EEex does not define either (`EEex_ReadS16`). Other mods' uses are still listed.
+
+Not tested: a real Windows PC (Wine only), EET.
+
 ## 0.6.5 (2026-12-11)
 
 Extra spell levels become real spell levels: learning, class spells, slot progression, spell numbers and protections, plus the LeUI and Infinity UI++ books. And a fix for the high level abilities of a kit in the game's multiclasses, reported by Crack Baby.
