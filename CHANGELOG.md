@@ -2,6 +2,16 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.7 (2026-12-12)
+
+Quick spells picked from Bubb's Spell Menu stay in their slot again, and kit buttons that mods add to the action bar (Shadow Magic's Hide / Move Silently...) now show on multiclasses.
+
+### Fixed
+- **Quick spells chosen from Bubb's Spell Menu left the slot empty**, Linux + Windows: the menu sets the slot through `EEex_CInfButtonArray.SetQuickSlot`, which IEX lost once the game had registered its own Lua classes. IEX's static engine functions are now put back after that (`IEX_RestoreMethodTables`). Reported by twicetested.444.
+- **Mods' action bar buttons on multiclasses**, Linux + Windows: mods that add kit buttons with EEex action bar listeners (Shadow Magic's Hide / Move Silently for Shadow Adept and Shadow Disciple, Artisan's Kitpack, Tactics Remix) test the single-class bar and the kit in the character's file, so they never matched an IEX multiclass (its own bar) nor a kit IEX keeps for a second or third class. IEX now runs those listeners for each class of the character, with that class's bar and kit, and adds the buttons they give. Docs: ACTIONBAR.md. For modders: `IEX_Multiclass_PartKits(sprite)`. Reported by twicetested.444.
+
+Tested in game: Linux and Wine, with Bubb's Spell Menu Extended + Infinity UI++. Not tested: a real Windows PC (Wine only), EET, picking a quick spell with the game's own right-click list on an IEX multiclass bar.
+
 ## 0.6.6 (2026-12-12)
 
 SadoEE's Faceless and respec work under IEX again (issue #1), Skills and Abilities' Cleave / Great Cleave and enemy Power Attack / Rapid Shot run natively, and extended stats are seen by the engine's own stat checks.
