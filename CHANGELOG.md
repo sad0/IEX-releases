@@ -2,6 +2,23 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.8 (2026-12-13)
+
+Companions' reserved gear and item-type limits for Use Any Item, plus what Skills and Abilities' Warlock (7.2) and Barbarian need from IEX.
+
+### New
+- **Use Any Item: NPC Gear**, Linux + Windows, off by default: Baldur.lua [IEX] 'Use Any Item NPC Gear' / `IEX_USE_ANY_ITEM_NPC_GEAR`. A character with opcode 302 (Use Any Item) may also equip the items ITEM_USE.2DA reserves to one companion (Keldorn's armor and sword, Valygar's katana...). Docs: [USE_ANY_ITEM.md](https://github.com/sad0/IEX/blob/main/docs/USE_ANY_ITEM.md). Suggested by Endarire.
+- **Use Any Item: Item Type Filter**, Linux + Windows, off by default, for mods: Baldur.lua [IEX] 'Use Any Item Type Filter' / `IEX_USE_ANY_ITEM_TYPE_FILTER`. Opcode 302 with parameter 1 = an ITM item type (2 = armor, 20 = long sword...) lets the creature use items of that type only; parameter 1 = 0 is unchanged. Docs: [USE_ANY_ITEM.md](https://github.com/sad0/IEX/blob/main/docs/USE_ANY_ITEM.md). Suggested by Sopa_Nova.
+- **WeiDU component "Companions' bound items can be removed and moved"**, not installed by default: Boo, Edwin's amulet, Nalia's ring, M'Khiin's gear... can be taken out, moved and given to others. Suggested by Endarire.
+- **Career rules: `aprLevel`**, Linux + Windows: `IEX_Career_Set(sprite, slot, {aprLevel = 1})` makes that class count with a lower level for the weapon attack bonus (WSPATCK.2DA column); `IEX_Career_API` is 2. With it, Skills and Abilities 7.2's Warlock pacts install and play under IEX (patch for the mod: tools/morpheus/0009-warlock-sa72-iex.patch, or 0009-warlock-sa-344dbb7-iex.patch for its current main). Docs: [MODDERS.md](docs/MODDERS.md#career-rules).
+- **`EEex_Sprite_IterateSelectedIDs` / `EEex_GameObject_IterateSelectedIDs`**, Linux + Windows: Skills and Abilities' Barbarian (main) offers its level-15 rage choice again instead of raging at once.
+- For modders: `IEX_Eng_CheckItemUsable(game, portrait, CItem*)` (the engine's inventory check).
+
+### Changed
+- **Mod scan rules 6** (for mod managers such as Candlekeep; [MOD_SCAN_RULES.md](https://github.com/sad0/IEX/blob/main/docs/MOD_SCAN_RULES.md)): `iex_api.json` lists the hook labels IEX routes to native hook points and the EEex names IEX registers from C++. Fewer false "not compatible": Skills and Abilities' components are no longer blocked or "unknown".
+
+Tested in game, Linux and Wine, release build: zip install 4/4, Skills and Abilities Warlock probe 143 / 0 and reload 8 / 0, Barbarian probe 13 / 0. Not tested: a real Windows PC (Wine only), EET.
+
 ## 0.6.7 (2026-12-12)
 
 Quick spells picked from Bubb's Spell Menu stay in their slot again, and kit buttons that mods add to the action bar (Shadow Magic's Hide / Move Silently...) now show on multiclasses.

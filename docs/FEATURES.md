@@ -473,6 +473,21 @@ IEX has the options screen EEex mods register their tabs in (`EEex_Options_*`), 
   available), **Engine Fixes** (master switch and one toggle per [engine fix](#engine-fixes), restart required).
   Mods add their own tabs.
 
+## Use Any Item options
+
+Two options for opcode 302 (Use Any Item), both off by default, Linux and Windows (Engine Fixes tab of the options
+screen, or Baldur.lua):
+- **NPC Gear** (`'Use Any Item NPC Gear'`): a character with opcode 302 may also equip the items ITEM_USE.2DA reserves
+  to one companion (Keldorn's armor and sword, Valygar's katana...). Suggested by Endarire.
+- **Item Type Filter** (`'Use Any Item Type Filter'`, for mods): opcode 302 with parameter 1 = an ITM item type
+  (2 = armor, 20 = long sword...) lets the creature use items of that type only; parameter 1 = 0 is unchanged.
+  Suggested by Sopa_Nova.
+
+WeiDU component "Companions' bound items can be removed and moved" (not installed by default): Boo, Edwin's amulet,
+Nalia's ring, M'Khiin's gear... can be taken out, moved and given to others. Suggested by Endarire.
+
+Details: [USE_ANY_ITEM.md](https://github.com/sad0/IEX/blob/main/docs/USE_ANY_ITEM.md).
+
 ## Settings reference
 
 `Baldur.lua` keys (`SetPrivateProfileString('<section>','<key>','<value>')`):
@@ -498,6 +513,8 @@ IEX has the options screen EEex mods register their tabs in (`EEex_Options_*`), 
 | IEX | Unlimited Celestial Summons | 0 | [Unlimited summons](#unlimited-summons) |
 | IEX | Remove XP Cap | 0 | [Remove XP cap](#remove-xp-cap) |
 | IEX | Custom Action Bar | 0 | [Customizable action bar](#customizable-action-bar) |
+| IEX | Use Any Item NPC Gear | 0 | [Use Any Item options](#use-any-item-options) |
+| IEX | Use Any Item Type Filter | 0 | [Use Any Item options](#use-any-item-options) |
 | IEX | Multiclass | 1 | [Multiclasses](#multiclasses) (needs WeiDU component 4) |
 | IEX | Multiclass Weapon Proficiencies | 0 | Multiclasses |
 | IEX | Multiclass Item Usability | 0 | Multiclasses |
