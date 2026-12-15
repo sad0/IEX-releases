@@ -2,6 +2,16 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.10 (2026-12-15)
+
+IEX options keep their value after a restart, and the Attack Info and Effect Menu popups open beside the cursor again.
+
+### Fixed
+- Options back to their defaults after a restart, Linux + Windows: every option saved in Baldur.lua (IEX's tabs, EEex modules, mods using EEex_Options_Register) was read before the game could read Baldur.lua, so the options screen showed the defaults again and options run in Lua lost their value (Attack Info "Open With Attack Cursor", font sizes, module key bindings, Timer and Effect Menu options). They now get their saved value once the game has started. Reported by Summer201D (GitHub issue #2).
+- Attack Info and Effect Menu popups in the top left corner, Linux + Windows: they now open beside the cursor and stay on screen. The cursor came from Infinity_GetMousePosition (relative to the top menu); IEX now reads the engine's own pointer. Same fix for EEex_Menu_IsCursorWithinRect / EEex_Menu_IsCursorWithin. Reported by Summer201D (GitHub issue #3).
+
+Tested in game, Linux and Wine, release build: zip install 4/4; options kept after a restart 8/8 on Linux and 8/8 under Wine; popups beside the cursor at the centre and the four corners 10/10 on Linux and 10/10 under Wine (0.6.9: 0/10, popup in the top left corner). Not tested: a real Windows PC (Wine only), EET.
+
 ## 0.6.9 (2026-12-15)
 
 A fix for a crash on Windows when a save is loaded, Skills and Abilities' thief skills for Bards running natively, quick slots readable from Lua, and opcodes 404-407 with the EEex 1.3.1 opcode changes.
