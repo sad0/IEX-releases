@@ -2,6 +2,25 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.9 (2026-12-15)
+
+A fix for a crash on Windows when a save is loaded, Skills and Abilities' thief skills for Bards running natively, quick slots readable from Lua, and opcodes 404-407 with the EEex 1.3.1 opcode changes.
+
+### New
+- **Skills and Abilities: thief skills for Bards**, Linux + Windows: "Assign Skills to Bards" (S&A components 11 / 12) now works under IEX. A Bard's level-up gives thief skill points like a thief's: 15 per level with the mod's THIEFSKL row; before, the pool went negative from the second level-up. Points put into Pick Pockets are kept; before, the engine reset them to SKILLBRD.2DA. When a mod asks for it (S&A's M_MOTHI1.lua), the Bard's Thieving button also opens locks and disarms traps. Docs: [SA_SKILLS.md](https://github.com/sad0/IEX/blob/main/docs/SA_SKILLS.md). Reported by Endarire.
+- **Quick slots readable from Lua**, Linux + Windows: `sprite.m_quickWeapons`, `sprite.m_quickSpells` and `sprite.m_quickItems` work as under EEex. Mods that take spells away and give them back, such as 5E Spellcasting, can now restore what each quick spell button held. Reported by Endarire.
+- **Opcodes 406 and 407**, Linux + Windows, used by OlvynSpells:
+  - 406 draws the creature as if flying: above the other creatures and not hidden by walls.
+  - 407 makes the creature cast a spell on itself when the effect ends.
+  Nothing is hooked until a mod applies one of them. Docs: [OP406_407.md](https://github.com/sad0/IEX/blob/main/docs/OP406_407.md). Reported by Endarire.
+- **Opcodes 404 and 405**, Linux + Windows: while the creature has the effect, they change its action bar buttons. 404 turns every button of one kind into another; 405 sets one button. They work with the customizable bar and IEX multiclasses. Docs: [OP404_405.md](https://github.com/sad0/IEX/blob/main/docs/OP404_405.md). Reported by Endarire.
+- **EEex 1.3.1 opcode changes**, Linux + Windows: the new parameters EEex 1.3.1 gives opcodes 146, 148, 219, 248, 249, 280, 319, 326, 333 and 342, and bit 23 of the saving throw field. Each one acts only when a mod sets that field. Docs: [EEEX_OPCODE_PARITY.md](https://github.com/sad0/IEX/blob/main/docs/EEEX_OPCODE_PARITY.md).
+
+### Fixed
+- **Windows: crash when a save is loaded** (`Access violation at game+0x3ff7d0` in IEX.log, seen under Wine on most loads, with IEX alone). IEX adds its menus while the game's start menus are open. The game then re-sorts its menu list, so the open menus pointed at other menus: one became the loot panel, drawn with no container open. The open menus are now found again by name after each menu file load.
+
+Tested in game, Linux and Wine, release build: zip install 4/4; save loads under Wine 6/6 with no crash; Skills and Abilities Bard skills probe 29 / 0, engine control 24 / 0, reload 1 / 0; opcodes 404-407 and EEex 1.3.1 opcodes 32 / 0, reload 3 / 0; quick slots probe 21 / 1 (the one check left is the engine's: a quick spell button keeps count 0 after its spell is taken away and given back, until the mod calls SetQuickSlot or the character rests); 0.6.8 regression: Warlock 143 / 0, reload 8 / 0, Barbarian 13 / 0. Not tested: a real Windows PC (Wine only), EET.
+
 ## 0.6.8 (2026-12-13)
 
 Companions' reserved gear and item-type limits for Use Any Item, plus what Skills and Abilities' Warlock (7.2) and Barbarian need from IEX.

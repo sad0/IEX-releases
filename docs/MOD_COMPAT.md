@@ -54,6 +54,7 @@ same save (2026-10-30). Mod tp2 files had their EEex install checks adapted ([be
 | Skills and Abilities (Warlock) | 491 (with 490, 300, 600) | Wine, Linux (patched) | Works (IEX 0.6.4) with [0007-warlock-iex-career.patch](https://github.com/sad0/IEX/blob/main/tools/morpheus/0007-warlock-iex-career.patch) on morpheus562's main branch: creation on IEX's Race & Class screen (pairs, pacts, lone Warlock), Mage experience, level-up, Epic (HLA) feats, dual-class both ways, saves. The record screen names the Warlock part of a pair "Thief". Needs IEX component 6. |
 | Skills and Abilities 7.2 (Warlock, pacts) | 491 (with 490, 300, 600) | Wine, Linux (patched) | Works (IEX 0.6.8) with [0009-warlock-sa72-iex.patch](https://github.com/sad0/IEX/blob/main/tools/morpheus/0009-warlock-sa72-iex.patch) (or [0009-warlock-sa-344dbb7-iex.patch](https://github.com/sad0/IEX/blob/main/tools/morpheus/0009-warlock-sa-344dbb7-iex.patch) for the mod's current main): career rules with `aprLevel` replace the mod's x64 code; world probe 143 / 0, reload 8 / 0. Candlekeep applies the patch. Needs IEX component 6. |
 | Skills and Abilities (Barbarian, main) | 492 | Wine, Linux | Works (IEX 0.6.8): the level-15 rage choice opens (needs `EEex_Sprite_IterateSelectedIDs`, added in 0.6.8; before, Rage started at once). |
+| Skills and Abilities (Assign Skills to Bards) | 12 (with 500) | Wine, Linux | Works (IEX 0.6.9): a Bard gets 15 thief skill points per level, Pick Pockets points are kept, and the Thieving button opens locks and disarms traps (probe 29 / 0, engine control 24 / 0, reload 1 / 0). See [SA_SKILLS.md](https://github.com/sad0/IEX/blob/main/docs/SA_SKILLS.md). |
 | Tactics Remix 9.4 | 58 62 | 2/2 on Linux | Works (IEX 0.6.2): its AI triggers evaluate in combat, no Lua error. |
 | Enhanced Powergaming Scripts 19.0 | 14 | 1/1 on Linux | Works (IEX 0.6.2): the party script fights with its Lua triggers. |
 | morpheus-tweaks 4.5 | 7 (IE Subraces) | 1/1, 1/1 | Works with Infinity UI++ 1.4 and IEX's Race & Class screen (IEX 0.6.2). |
@@ -131,8 +132,8 @@ grows (300 kits: about 30 minutes).
 - **x64 assembly / JIT API** (`EEex_JITNear`, `EEex_Hook*WithLabels`, `EEex_GenLuaCall`...): not provided, and not
   planned. Mods that patch the engine this way get native IEX replacements only where one exists (Pathfinding Redux,
   StickLuaFunctions, SadoEE). Other such patches do nothing, e.g. the engine patches of the chriz-bg mods.
-- **Opcodes 404-408**: not provided (used by High Power, Olvyn Spells, Improved Heart of Fury, some Tweaks Anthology
-  components).
+- **Opcode 408**: not provided. Opcodes 404-407 are provided since IEX 0.6.9 (used by High Power, Olvyn Spells,
+  Improved Heart of Fury, some Tweaks Anthology components).
 - **EEex modules** Scale, Hotkey and Invisibility: not provided (Infinity UI++ reads `B3Scale`).
 - **Early x86 EEex API** (`EEex_ReadDword`, `EEex_ApplyEffectToActor`...: Improved Heart of Fury, EET Tweaks #2080):
   not provided; these mods do not work on current EEex either.
