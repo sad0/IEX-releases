@@ -30,7 +30,8 @@ Use the label check above if the component only needs the Lua API.
 - The Lua API: EEex_* functions, listeners, engine objects and fields. `IEX/IEX_API.txt` lists every EEex name IEX
   defines; calling one it does not define logs it once in `IEX/missing_api.txt` and in `IEX.log`.
 - Opcodes 400-403 and 408, `EEex_LuaTrigger`, `EEex_LuaAction`, `EEex_LuaObject`, `EEex_Target`, op214 in Lua mode.
-- STATS.IDS extensions through X-STATS.2DA (opcode 401).
+- STATS.IDS extensions (opcode 401): every STATS.IDS id from 203 on is a stat; an X-STATS.2DA row sets its min / max /
+  default, without one it has no bounds and starts at 0 (since 0.6.11).
 
 ## What IEX does not support
 

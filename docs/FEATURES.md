@@ -433,8 +433,12 @@ options screen's Modules tab:
 | Timer | Bars next to the party portraits: modal action (red), contingency (green), spell / item cooldown (cyan). |
 | Effect Menu | Hold a key (Left Shift) over a creature to list the spells affecting it. |
 | Attack Info | To-hit chances of the selected party against the creature under the attack cursor (Left Alt: the reverse). |
+| Scale | A custom UI size: "Module: Scale" tab, "Custom UI Scale" and "UI Size (%)" (0 = the game's scaled UI, 768 pixels high; 100 = one UI pixel per screen pixel). Infinity UI++'s UI zoom setting uses it. |
+| Hotkey | Spell and portrait hotkeys with key sequences and Ctrl / Shift / Alt, one line each in `override/B3Hotkey.lua` (installed with commented examples): `B3Hotkey_Cast(keys, spell [, secondSpell])`, `B3Hotkey_SelectPortrait(keys, portrait [, keepSelection])`, `B3Hotkey_Run(keys, fn)`. |
+| Invisibility | While a selected party member sees invisible creatures (opcode 193), invisible creatures can be picked with the cursor and show their selection circle and health bar (still not drawn). |
 
-Not available: Scale, Hotkey and Invisibility modules (an enabled one is noted in `IEX.log`).
+A module is also on when its line in `override/EEex_Modules.lua` says true (IEX installs the file, all off, when
+there is none; Infinity UI++ and Bubb's IUI turn Scale on, High Power turns Invisibility on). Since IEX 0.6.11.
 
 ## Concentration checks from Lua
 
@@ -454,7 +458,8 @@ still play.
 ## LuaJIT mode libraries
 
 IEX keeps the game's own Lua 5.2. Mods that need EEex's LuaJIT mode (BuffBot, EEex Remote Console) get what they use
-from it: the `io`, `os` and `bit` libraries, `loadstring`, `unpack`, `coroutine` and `io.popen`. On Linux,
+from it: the `io` and `os` libraries, `loadstring`, `unpack`, `coroutine` and `io.popen`. LuaJIT's `bit` library
+(signed 32-bit results) is always there, whatever the setting below (since IEX 0.6.11). On Linux,
 `io.popen('dir /b "<folder>\<pattern>"')` (a Windows command some mods use to list files) returns the same listing.
 
 | Setting | Default |

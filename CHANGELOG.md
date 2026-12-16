@@ -2,6 +2,27 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.11 (2026-12-16)
+
+The last three EEex modules (Scale, Hotkey and Invisibility), and OlvynSpells' Spirit of Power works under IEX: LuaJIT's `bit` library is always there and every STATS.IDS stat counts, with or without an X-STATS.2DA row.
+
+### New
+- **EEex modules Scale, Hotkey and Invisibility**, Linux + Windows: IEX now has all eight modules of EEex 1.3.1. A module is on when the options screen's Modules tab (EEex.ini) turns it on, or when its line in `override/EEex_Modules.lua` says true: IEX installs that file (all off) when there is none, so mods that patch it work as under EEex (Infinity UI++ and Bubb's IUI turn Scale on, High Power turns Invisibility on). Docs: [FEATURES.md](docs/FEATURES.md#eeex-player-modules). Reported by Endarire (GitHub issue #4).
+  - Scale: a custom UI size ("Module: Scale" tab, "UI Size (%)"); Infinity UI++'s UI zoom setting now reaches the game. For UI mods: `B3Scale_SetPercentage`, `B3Scale_SetWidth`, `B3Scale_Reset`, `B3Scale_GetInfo`, `EEex_Menu_ScaleX/Y/XY`, `EEex_Menu_UnscaleX/Y/XY`.
+  - Hotkey: spell and portrait hotkeys with key sequences and Ctrl / Shift / Alt, one line each in `override/B3Hotkey.lua` (installed with commented examples): `B3Hotkey_Cast`, `B3Hotkey_SelectPortrait`, `B3Hotkey_Run`. A hotkey names the key's character on your keyboard layout, and a key the game already uses still does its own action too.
+  - Invisibility: while a selected party member sees invisible creatures (opcode 193), invisible creatures can be picked with the cursor and show their selection circle and health bar. They are still not drawn; AI and attack rules do not change.
+
+### Fixed
+- **OlvynSpells' Spirit of Power never gave its avatar**, Linux + Windows, two causes:
+  - LuaJIT's `bit` library is now always available (`tobit`, `bnot`, `band`, `bor`, `bxor`, `lshift`, `rshift`, `arshift`, `rol`, `ror`, `bswap`, `tohex`, with LuaJIT's signed 32-bit results); before, only with `LuaPatchMode=EXTERNAL`. Olvyn's shared `M__MEFUN.LUA` (OlvynSpells, High Power, Better HoF) keeps its `bit.` calls when the mod was installed with EEex 1.x, and failed with "attempt to index global 'bit'". Lua 5.2's `bit32` is unchanged.
+  - Every STATS.IDS id from 203 on is now an extended stat (opcode 401, `EEex_GetActorStat`, `CheckStat`), with or without an X-STATS.2DA row; without one it has no bounds and starts at 0. OlvynSpells only adds STATS.IDS lines, so its counter stayed at 0. Stats with a row keep their min / max / default.
+  Reported by Endarire.
+
+### Changed
+- **Mod scan rules 7** (for mod managers such as Candlekeep; [MOD_SCAN_RULES.md](https://github.com/sad0/IEX/blob/main/docs/MOD_SCAN_RULES.md)): fewer false "unsupported" verdicts. Raw engine memory, `EEex_Label` and code protection are provided by IEX and no longer count as hard usage; legacy 32-bit EEex assembly files (OlvynSpells' `EEex_Pro.lua`, never loaded on the x64 games) are not scanned; names EEex itself does not define are no longer reported missing (`eeex_own_names` in `iex_api.json`). OlvynSpells' Metamagic, Chain Lightning, Delayed Blast Fireball and Bless components are no longer flagged. Reported by twicetested.
+
+Tested in game, Linux and Wine, release build: zip install 4/4; Spirit of Power on EET 2.7.3 + OlvynSpells under Wine with EEex 1.3.1's empty X-STATS.2DA: avatar given 2/2 (casters in slots 1-6, and casters in slots 1-5 + 7 on slot 8 with SadoEE's big party), 0 Lua errors (0.6.10: "attempt to index global 'bit'"); `bit` checks 16/16 on Linux and Wine; extended stats 10/10 (bounds kept with a row, none without); extended stats in CheckStat 38/38 on Linux and Wine; modules tried in game on BG2EE 2.7.3, Linux and Wine. Not tested: a real Windows PC (Wine only).
+
 ## 0.6.10 (2026-12-15)
 
 IEX options keep their value after a restart, and the Attack Info and Effect Menu popups open beside the cursor again.

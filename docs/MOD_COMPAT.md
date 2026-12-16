@@ -134,7 +134,6 @@ grows (300 kits: about 30 minutes).
   StickLuaFunctions, SadoEE). Other such patches do nothing, e.g. the engine patches of the chriz-bg mods.
 - **Opcode 408**: not provided. Opcodes 404-407 are provided since IEX 0.6.9 (used by High Power, Olvyn Spells,
   Improved Heart of Fury, some Tweaks Anthology components).
-- **EEex modules** Scale, Hotkey and Invisibility: not provided (Infinity UI++ reads `B3Scale`).
 - **Early x86 EEex API** (`EEex_ReadDword`, `EEex_ApplyEffectToActor`...: Improved Heart of Fury, EET Tweaks #2080):
   not provided; these mods do not work on current EEex either.
 - **Concentration callback**: `damageData.effect` and `damageData.sourceSprite` are `nil` (EEex passes them). No
