@@ -72,3 +72,7 @@ Please send `IEX.log` and `IEX/missing_api.txt` from your game folder (see
 
 - the [GitHub issues](../../issues) of this repository;
 - the **Sado Mods** Discord server, for help and bug reports: https://discord.gg/3XzeQv7HeS
+
+## Support
+
+Everything here is free and stays free. If you want to say thanks, you can [buy me a coffee on Ko-fi](https://ko-fi.com/johnsad0) ☕ A tip gives no perks: no early access, no exclusive builds or features.
