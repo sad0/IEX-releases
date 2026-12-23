@@ -53,7 +53,8 @@ format EEex mods read), and copies the IEX options screen into `override/`.
 3. Optional: install `SpellSlots/SpellSlots.tp2` right after IEX.
 4. Install your EEex mods.
 5. Start the game with **`./iex-launch.sh`** from the game folder. The installer puts `iex-launch.sh` and
-   `libiex.so` there; the script preloads `libiex.so` and starts `./BaldursGateII`.
+   `libiex.so` there; the script preloads `libiex.so` and starts `./BaldursGateII`. Since 0.6.12 it works from any
+   folder and from paths with spaces; as a Steam launch option: `"/path/to/game/iex-launch.sh" %command%`.
 
 ### EEex mods that check for EEex at install time
 

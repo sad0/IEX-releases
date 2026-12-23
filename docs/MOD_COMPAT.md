@@ -60,7 +60,7 @@ same save (2026-10-30). Mod tp2 files had their EEex install checks adapted ([be
 | morpheus-tweaks 4.5 | 7 (IE Subraces) | 1/1, 1/1 | Works with Infinity UI++ 1.4 and IEX's Race & Class screen (IEX 0.6.2). |
 | morpheus-tweaks 4.5 | 10 (Radiant and Negative Energy) | Linux, edited | Works once its `REQUIRE_COMPONENT ~EEex.tp2~ 1` line is changed to the `B3-EEex-Main` label check. #9 not supported yet. |
 | morpheus-tweaks 4.5 | 11 (Engine-Level Fixpack), 12 (Time Stop timers) | Wine, edited; Linux, probe | Native hook points (IEX 0.6.2). Same `REQUIRE_COMPONENT` edit needed. Windows: all fixes but M_MOBLND's footprint sight. Linux: Simulacrum spellbook, NPC level table, weapon hand and Time Stop not ported yet. See [MORPHEUS_FIXPACK.md](https://github.com/sad0/IEX/blob/main/docs/MORPHEUS_FIXPACK.md). |
-| StickLuaFunctions v0.11.0 | 0 | 1/1, 1/1 | 18 of its 24 engine hooks run natively. Not yet: the 6 backstab hooks, and its melee listener (`EEex_Opcode_Hook_OnAfterSwingCheckedOp248`). |
+| StickLuaFunctions v0.11.0 | 0 | 1/1, 1/1 | 18 of its 24 engine hooks run natively, and its melee attack listeners (`EEex_Opcode_Hook_OnAfterSwingCheckedOp248`, 0.6.12). Not yet: the 6 backstab hooks. |
 | BG Pathfinding Redux | 0 | 1/1, 1/1 | Allied pass-through runs natively ([FEATURES.md](FEATURES.md#bg-pathfinding-redux-native)); the mod's other options not yet. |
 | BuffBot 1.12.1 | 1, 0 | 2/2, 2/2 | Works: its own test suite gives 812 pass / 0 fail / 12 warnings, as under EEex; buffs cast the same. Needs IEX component 2. Its window border (`EEex.DrawSlicedRect`) is not drawn. |
 | EEex Remote Console | 0 | 1/1, 1/1 | Installs and runs. Needs IEX component 2. |

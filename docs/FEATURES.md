@@ -192,6 +192,9 @@ there is no sorcerer with mage or bard, and no shaman with cleric, druid, paladi
   usable if one part can use it; `'IEX','Multiclass Races','1'` every race takes every class (Free Races, see
   [Free rules](#free-rules)).
   `'IEX','Multiclass','0'` turns the feature off (restart needed); environment variable `IEX_MULTICLASS=0` / `1`.
+- **Dialogues** (0.6.12): when no reply of a dialogue state is valid, the IEX class is tested by its parts there (a
+  Fighter/Sorcerer counts as FIGHTER, MAGE or FIGHTER_MAGE), so dialogues that only list the game's classes (Gaelan
+  Bayle at the end of chapter 1) no longer end in "No valid replies or links". States with a valid reply are unchanged.
 - **Class IDs**: 124 classes have a fixed ID; the others get a free ID the first time a game uses them (kept in the
   save). Scripts and mods should name the class: `IEX_Multiclass_IdOf("FIGHTER_PALADIN_MONK")`.
 - Known limits: a Cleric/Sorcerer memorizes its priest spells in game (not at creation); a shaman part next to a

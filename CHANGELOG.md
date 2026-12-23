@@ -2,6 +2,23 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.12 (2026-12-24)
+
+IEX multiclasses no longer get stuck in class-checking dialogues (Gaelan Bayle, end of chapter 1), EEex_MatchObject works, and native Linux launches from Steam paths with spaces.
+
+### New
+- **EEex_MatchObject and EEex_MatchObjectEx work**, Linux + Windows. `EEex_MatchObject("chunk")` and `EEex_MatchObjectEx("chunk", nth, range, flags)` run the Lua chunk once per creature of the area and keep the nth nearest match; the caller's `EEex_MatchObject` object then names it. Range 0 = the caller's visual range, -1 = the whole area; flags in `X-MATOBJ.IDS` (Lua `EEex_MatchObjectFlags`). Before, the trigger was always false. Behaviour matched against EEex 1.3.1 in game (28/28 steps); not checked against EEex: MATCH_NON_SPRITES, the backlist flags, IGNORE_LOS behind a wall. Requested by Endarire (GitHub issue #4).
+- **`EEex_Opcode_Hook_OnAfterSwingCheckedOp248(sourceSprite, targetSprite, bBlocked)`**, Linux + Windows: called once per melee blow that hits, after the damage and the opcode 248 on-hit effects (bBlocked = true when opcode 120 stopped the blow). StickLuaFunctions' melee attack listeners now run under IEX. Requested by Endarire (GitHub issue #4).
+
+### Fixed
+- **Dialogues that test the protagonist's class no longer stop an IEX multiclass**, Linux + Windows. Gaelan Bayle's "Very well, I'll be back with the money" ended in "No valid replies or links" for an IEX Fighter/Sorcerer and chapter 2 never started: the dialogue only lists the game's own classes. When no reply of a dialogue state is valid, IEX now tests the IEX class by its parts there (a Fighter/Sorcerer counts as FIGHTER, MAGE or FIGHTER_MAGE), and the engine picks among the matching replies as usual. Every dialogue of the game and of mods is covered; states with a valid reply and the game's own classes are unchanged. Part of the Multiclasses module (off = vanilla). Reported by twicetested (GitHub issue #10).
+- **Class abilities of a multiclass part kit past KITLIST row 256**, Linux + Windows: with many kit mods, a part kit above row 256 got no class abilities from its CLAB at creation and level-up. It now gets the same table as a single-class kit on that row.
+- **Native Linux: `iex-launch.sh` starts the game from any IEX folder and from paths with spaces** (Steam's `Baldur's Gate II Enhanced Edition`): libiex.so is preloaded through a link in `~/.cache/IEX/` (or `/tmp`). Also works as a Steam launch option: `"/path/to/game/iex-launch.sh" %command%`. Reported by MajesticSloth (IEX-releases issue #6).
+- **Native Linux: IEX finds its files whatever their case** (case-sensitive btrfs / ext4): the `IEX/` folder, its engine descriptions and Lua files, and override tables (`STATS.IDS`, `X-STATS.2DA`, `EEex_Modules.lua`, `EEex.ini`…), read from the game folder.
+- **Native Linux: when IEX stays inactive it says so on the terminal**, with the game's build id; it prints `[IEX] <version> active` when it starts.
+
+Tested in game: BG2EE 2.7.3 Linux native and the Windows build under Wine (dialogue fallback 12/12 each, real Gaelan dialogue moves an IEX Fighter/Sorcerer to chapter 2; EEex_MatchObject 28/28). Not tested: a real Windows PC.
+
 ## 0.6.11 (2026-12-16)
 
 The last three EEex modules (Scale, Hotkey and Invisibility), and OlvynSpells' Spirit of Power works under IEX: LuaJIT's `bit` library is always there and every STATS.IDS stat counts, with or without an X-STATS.2DA row.
