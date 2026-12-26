@@ -2,6 +2,17 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.13 (2026-12-26)
+
+The Attack Info popup shows the game's real chance to hit, OlvynSpells' spells show up for IEX multiclasses and free dual classes, and Free Dual Class offers every pair of the game's six dual-class sources.
+
+### Fixed
+- **The Attack Info module shows the game's real chance to hit**, Linux + Windows. The popup only took the base THAC0 and the weapon's own bonus: an archer with THAC0 4 on the record screen showed 60% against AC 5 instead of 95%. It now uses the same native calculation as `EEex.GetWeaponHitChance`, with every term of the engine's attack roll (launcher and ammo bonuses, proficiency, STR / DEX, fighting style and two-weapon penalties, THAC0 effects, luck, AC modifier for the damage type, critical hit / miss ranges...). The Offhand column appears only when the creature really makes an off-hand attack, the reversed popup (Left Alt) shows the creature's off hand too, and a weapon the target is immune to shows "Immune". Turn it off in the Attack Info module options. Reported by yoshi (GitHub issue #11).
+- **OlvynSpells' spells show up for IEX multiclasses and free dual classes**, Linux + Windows (Lua only). A Mage/Ranger, Mage/Monk or any class with a sorcerer part saw none of Olvyn's spells on the spell screens and could not write their scrolls. Each spell's class list now also holds every IEX class with a part in it, and, on the free dual-class spell panel, the creature's class when the class picked has a part in it. Covers every mod that ships Olvyn's ClassSpellTool (M_MEEXSP.LUA: Morpheus562's Kitpack, Skills and Abilities, Tactics Remix...). Part of the Multiclasses module (off = vanilla). Not covered: kit-only spells for a part kit. Reported by Cassius Jonus (GitHub issue #12).
+- **Free Dual Class: the game's six dual-class sources now reach each other**, Linux + Windows (Lua only). A ranger could dual-class only into cleric and the classes the game never offers; ranger -> mage, thief or druid, druid -> mage or thief, mage -> druid or ranger and the other pairs of fighter, cleric, mage, thief, druid and ranger were missing, though their IEX class exists. Option off by default, as before. Found while testing issue #12.
+
+Tested in game: BG2EE 2.7.3 Linux native (Attack Info 13/13: bow, two weapons, shield, reverse key, immunity; OlvynSpells on the creation screen for Mage/Ranger and Fighter/Sorcerer, free dual ranger -> sorcerer) and the Windows build under Wine (OlvynSpells, free dual ranger -> mage 20/20, druid -> thief 16/16). Not tested: a real Windows PC.
+
 ## 0.6.12 (2026-12-24)
 
 IEX multiclasses no longer get stuck in class-checking dialogues (Gaelan Bayle, end of chapter 1), EEex_MatchObject works, and native Linux launches from Steam paths with spaces.

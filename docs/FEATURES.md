@@ -435,7 +435,7 @@ options screen's Modules tab:
 | Time Step | A key (D) advances a paused game by one tick; held half a second, time flows. |
 | Timer | Bars next to the party portraits: modal action (red), contingency (green), spell / item cooldown (cyan). |
 | Effect Menu | Hold a key (Left Shift) over a creature to list the spells affecting it. |
-| Attack Info | To-hit chances of the selected party against the creature under the attack cursor (Left Alt: the reverse). |
+| Attack Info | To-hit chances of the selected party against the creature under the attack cursor (Left Alt: the reverse), as the game rolls them (same calculation as `EEex.GetWeaponHitChance`); "Immune" when the target is immune to the weapon. |
 | Scale | A custom UI size: "Module: Scale" tab, "Custom UI Scale" and "UI Size (%)" (0 = the game's scaled UI, 768 pixels high; 100 = one UI pixel per screen pixel). Infinity UI++'s UI zoom setting uses it. |
 | Hotkey | Spell and portrait hotkeys with key sequences and Ctrl / Shift / Alt, one line each in `override/B3Hotkey.lua` (installed with commented examples): `B3Hotkey_Cast(keys, spell [, secondSpell])`, `B3Hotkey_SelectPortrait(keys, portrait [, keepSelection])`, `B3Hotkey_Run(keys, fn)`. |
 | Invisibility | While a selected party member sees invisible creatures (opcode 193), invisible creatures can be picked with the cursor and show their selection circle and health bar (still not drawn). |
