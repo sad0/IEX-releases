@@ -37,6 +37,14 @@ Use the label check above if the component only needs the Lua API.
   caller's visual range, -1 = the whole area; flags in `X-MATOBJ.IDS` (Lua `EEex_MatchObjectFlags`).
 - `EEex_Opcode_Hook_OnAfterSwingCheckedOp248(sourceSprite, targetSprite, bBlocked)` (since 0.6.12): once per melee
   blow that hits, after the damage and the opcode 248 on-hit effects.
+- EEex 1.3.1 parity (since 0.6.14, checked against EEex 1.3.1 in game): `EEex_GameObject_ApplyEffect` writes every
+  documented field; `EEex_Sprite_GetAllOfTypeInRange` leaves the searching creature out; `EEex_Area_GetAllOfTypeInRange`
+  checks line of sight by default (`0` / `false` = off, or a 16-entry terrain table as a Lua array);
+  `EEex_Sprite_GetCastTimerPercentage` = (counter + 1) / 100; `EEex_Resource_Demand(resref, "STO")` points at the store
+  header; the 2DA row iterators read their first argument as EEex does and walk every row. New:
+  `EEex_Area_ForAllOfTypeInRange`, `EEex_Area_ForAllOfTypeStringInRange`, `EEex_Area_CountAllOfTypeInRange`,
+  `EEex_Area_CountAllOfTypeStringInRange`, `EEex_Sprite_GetModalTimerPercentage`, `EEex_Sprite_GetContingencyTimer`,
+  `EEex_Sprite_GetContingencyTimerPercentage`.
 
 ## What IEX does not support
 

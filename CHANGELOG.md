@@ -2,6 +2,26 @@
 
 All versions are pre-releases. Games: BG2EE / EET 2.7.3, Windows x64 and Linux x64.
 
+## 0.6.14 (2026-12-31)
+
+Resting no longer freezes with 256+ memorized innates or crashes on a spell with no usable ability, and a set of EEex 1.3.1 functions now answer exactly as EEex does.
+
+### New
+- **New EEex functions**, Linux + Windows: `EEex_Area_ForAllOfTypeInRange`, `EEex_Area_ForAllOfTypeStringInRange`, `EEex_Area_CountAllOfTypeInRange`, `EEex_Area_CountAllOfTypeStringInRange` (used by OlvynSpells and NWN in BG2), `EEex_Sprite_GetModalTimerPercentage`, `EEex_Sprite_GetContingencyTimer` and `EEex_Sprite_GetContingencyTimerPercentage`. Their answers were checked against EEex 1.3.1 in game. Reported by Endarire (IEX issue #15).
+
+### Fixed
+- **Resting no longer freezes with 256 or more memorized innate abilities**, Linux + Windows. With "Heal party on rest" on, or with the heal party button, the engine counted the caster's innates with a counter that went back to 0 after 255 (every memorized copy counts), so the game hung. The same counters for the wizard and priest spells of each level are fixed too. New engine fix, on by default. To turn it off: Engine Fixes tab, "Rest Heal Loop", or Baldur.lua `SetPrivateProfileString('IEX','Engine Fix innateHealLoop','0')`. Reported by Endarire (IEX issue #14).
+- **Resting no longer crashes when a party member knows a spell with no usable ability**, Linux + Windows. The rest heal read the ability of a spell that has none usable at the caster's level (for example an old innate whose only ability starts at a higher level) and crashed on every rest. That spell is now skipped and the rest heals normally. New engine fix, on by default. To turn it off: Engine Fixes tab, "Rest Heal Crash", or Baldur.lua `SetPrivateProfileString('IEX','Engine Fix partyHealNullEffect','0')`. Found in a SadoEE crash dump (SadoEE issue #43).
+- **EEex 1.3.1 parity**, Linux + Windows. These functions now behave as EEex 1.3.1 does in game. Reported by Endarire (IEX issue #15).
+  - `EEex_GameObject_ApplyEffect` writes every documented field. Before, these were ignored: `m_casterLevel`, `m_minLevel`, `m_maxLevel`, `m_effectAmount3` to `m_effectAmount5`, `m_sourceFlags`, `m_res2`, `m_res3`, `m_scriptName`, `effectList` and `immediateResolve`.
+  - `EEex_Sprite_GetAllOfTypeInRange` leaves the searching creature out. Line of sight is off only for `0` (and `false`).
+  - `EEex_Area_GetAllOfTypeInRange` checks line of sight by default. It uses the engine's default visible terrain table, or a 16-entry terrain table passed as a Lua array. `0` / `false` turn it off.
+  - `EEex_Sprite_GetCastTimerPercentage` returns a value from 0 to 1, (counter + 1) / 100, as EEex does.
+  - `EEex_Resource_Demand(resref, "STO")` points at the store header fields, not at the file signature.
+  - The 2DA row iterators (`EEex_Resource_Get2DARowColumnsIterator`, `...ByLabelIterator`, `Get2DARowValuesIterator`, `Get2DARowTableIterator` and the array methods) read their first argument as EEex 1.3.1 does, not as a start row, and walk every row.
+
+Tested in game: BG2EE 2.7.3 Linux native and the Windows build under Wine, with 306 memorized innates: the rest ends and heals to full with the fix on, and the game hangs with it off. Both fixes install together, and the Engine Fixes tab lists "Rest Heal Loop" and "Rest Heal Crash". The rest crash fix was checked in game on Linux during development (crash with the fix off, a normal rest with it on); in this build it installs on Linux and Windows (Wine) and normal rests are unchanged, but the crash case itself was not reproduced again. The EEex parity checks ran on BG2EE and EET 2.7.3 (Linux and Wine), with about 3 minutes of play using cdtweaks, Tweaks Anthology, SadoEE and BGBot: 0 errors. Not tested: a real Windows PC, a multiplayer host rest, and OlvynSpells / NWN in BG2 calling the new Area functions.
+
 ## 0.6.13 (2026-12-26)
 
 The Attack Info popup shows the game's real chance to hit, OlvynSpells' spells show up for IEX multiclasses and free dual classes, and Free Dual Class offers every pair of the game's six dual-class sources.

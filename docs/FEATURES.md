@@ -315,6 +315,8 @@ Since 0.4.1, also fixes found by IEX's own engine analysis (not in that thread):
 | `op248MissingEff` | Opcode 248 (melee hit effect) with a missing EFF file and parameter 2 bit 2 no longer crashes. |
 | `partyLevelSum` | The average party level no longer wraps when the members' levels add up past 255 (ARE spawn points, the NPC level chart on area load, `AddXP2DA`). |
 | `twoDARows` | 2DA files with an indented row or a line of only spaces between rows load correctly (all rows kept; lines of spaces ignored). The engine wrote past its row arrays (crash, often later). Files without such lines load exactly as before. |
+| `innateHealLoop` | Resting no longer freezes when a caster has 256 or more memorized innate abilities, or 256+ spells of one level (the rest heal counted them with a byte that wrapped to 0). Options screen: "Rest Heal Loop". Since 0.6.14, reported by Endarire. |
+| `partyHealNullEffect` | Resting no longer crashes when a party member knows a spell none of whose abilities is usable at their caster level: that spell is skipped. Options screen: "Rest Heal Crash". Since 0.6.14 (SadoEE issue #43). |
 
 Tested on Windows and Linux with each fix off and on: the opcode 182 / 183 leak (memory grew 35-135 MB a minute in
 the test, flat with the fixes), `AddExperienceParty(-1000)` with 6 members, `AddXP2DA` with a party level sum of 300,
