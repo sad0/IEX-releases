@@ -350,6 +350,7 @@ Other listeners return nothing.
 | `attackCancel` | anyTrue | `(attacker, target)` -> true cancels the attack |
 | `hideInSight` | anyTrue | `(spriteId)` -> true allows hiding while seen |
 | `casterSchoolSpell` / `casterSchoolItem` | value | `(caster, effect, school)`: caster school for the save penalty |
+| `castStart` | listener | `(sprite, spellResRef, casterType)`: first tick of a Spell / SpellPoint cast, just before the casting graphics; not fired by ForceSpell or items (since 0.6.15) |
 | `targetSchool` | value | `(target, effect, school)`: target school for the save bonus |
 | `actionButtonL` / `actionButtonR` | listener | `(index 0..12)`: action bar button pressed |
 | `classDone` | listener | `(sprite)`: chargen class step completed |
@@ -369,7 +370,7 @@ Other listeners return nothing.
 | `spellSlots99` | switch | class spell lists read slots 01-99 (the SpellSlots mod turns it on) |
 | `spellLists` | switch | class spell lists continue with the IEX lists ([above](#class-spell-lists)) |
 | `hdTiles` | switch | HD area tiles ([above](#hd-area-tiles)) |
-| `partyVision`, `alliedPassThrough`, `emptyContainerOutline` | feature | installed at start, reported only |
+| `partyVision`, `alliedPassThrough`, `emptyContainerOutline`, `protagonistDeath` | feature | installed at start, reported only |
 
 ```lua
 -- Endless ammo for the party

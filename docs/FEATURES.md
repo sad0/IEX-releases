@@ -66,7 +66,7 @@ sessions. Nothing to set. Saves keep their numbers when moved between EEex and I
 
 Two extended stats for mods, set with opcode 401 (special = the stat id from `STATS.IDS`; mods look the id up by
 name: `IDS_OF_SYMBOL (~STATS~ ~IEX_CRITICAL_HIT_IMMUNITY~)`, parameter 2 = 1 to set, parameter 1 = 1). IEX's
-installer adds them (first free ids from 203) with their `X-STATS.2DA` rows (min 0, max 1, default 0).
+installer adds them (free ids from 1100 since 0.6.15, from 203 before) with their `X-STATS.2DA` rows (min 0, max 1, default 0).
 
 - `IEX_CRITICAL_HIT_IMMUNITY` not 0 on a creature: critical hits against it become normal hits, as with a helmet
   that averts critical hits (normal damage, no opcode 341 effect).
@@ -191,7 +191,13 @@ there is no sorcerer with mage or bard, and no shaman with cleric, druid, paladi
   `'IEX','Multiclass Weapon Proficiencies','1'` best of the parts; `'IEX','Multiclass Item Usability','1'` an item is
   usable if one part can use it; `'IEX','Multiclass Races','1'` every race takes every class (Free Races, see
   [Free rules](#free-rules)).
-  `'IEX','Multiclass','0'` turns the feature off (restart needed); environment variable `IEX_MULTICLASS=0` / `1`.
+  `'IEX','Multiclass','0'` (Enable Multiclasses, restart needed) brings back the game's own class screens: no new
+  character gets an IEX class, existing ones keep working (since 0.6.15). Environment variable `IEX_MULTICLASS=0`
+  installs nothing, `1` turns everything on.
+- **Mods that list classes** (0.6.15): a spell given to a set of classes with one opcode 326 effect per class (The
+  Artisan's Kitpack: who may use each weapon type) is given to an IEX class when every part is on the list; with Multiclass
+  Item Usability one part is enough, if the list also names one of the game's multiclasses. Opcodes 318, 319 and 324 still
+  compare the class ID.
 - **Dialogues** (0.6.12): when no reply of a dialogue state is valid, the IEX class is tested by its parts there (a
   Fighter/Sorcerer counts as FIGHTER, MAGE or FIGHTER_MAGE), so dialogues that only list the game's classes (Gaelan
   Bayle at the end of chapter 1) no longer end in "No valid replies or links". States with a valid reply are unchanged.
@@ -345,6 +351,36 @@ Also in the Lua layer (always on):
 - **No crash from early messages**: a mod that displays a message before a game exists (start-up, main menu)
   crashed the engine. The text now goes to `IEX.log` instead.
 
+## Protagonist Death option
+
+What happens when the protagonist dies or is turned to stone. Options screen, **Engine Fixes** tab, or
+`SetPrivateProfileString('IEX','Protagonist Death','<value>')`. Linux and Windows, since 0.6.15. Suggested by Endarire.
+
+| Value | Effect |
+|---|---|
+| 0 Default | The rules of your install, unchanged. |
+| 1 Never Ends | The protagonist's death or petrification does not end the game: raise or cure them to keep them. |
+| 2 Always Ends | The game ends, even in areas flagged "Player1 death does not end the game". |
+
+A change applies at once. The game still ends when the whole party is dead (Never Ends: dead or turned to stone) or when
+a script ends it. As in the game, a flagged area prevents the whole-party game over too.
+
+## Cast Warnings
+
+Off by default. When a creature on screen starts casting a wizard or priest spell, the combat log shows
+`Casting <spell>...` at the start of the casting animation. Linux and Windows, since 0.6.15. Requested by Endarire.
+
+| Option (Feedback tab) | `Baldur.lua` key | Default | Shows |
+|---|---|---|---|
+| Cast Warnings | `'IEX','Cast Warnings'` | 0 | Wizard and priest spells, plus innate abilities that carry the name of one |
+| Cast Warnings: All Innates | `'IEX','Cast Warnings All Innates'` | 0 | Every innate ability as well (needs Cast Warnings on) |
+
+Both apply at once and cover every mod's spells. Spells that already write such a line (Tweaks Anthology's Explicit Cast
+Warnings, OlvynSpells) are not shown twice; invisible casters are not shown. Not covered: spells cast from items, and
+spells forced by scripts or cutscenes.
+
+Details: [CAST_WARNINGS.md](https://github.com/sad0/IEX/blob/main/docs/CAST_WARNINGS.md).
+
 ## Unlimited summons
 
 Since 0.6.4, Windows and Linux, both **off by default** (they change a game rule):
@@ -374,7 +410,7 @@ or `IEX_REMOVE_XP_CAP=1`. Lua: `IEX_Features.removeXPCap`, `IEX_XPCap()`.
 
 Since 0.6.4, Windows and Linux, **off by default**: Baldur.lua `SetPrivateProfileString('IEX','Extra Spell Levels','1')`.
 For mods: IEX adds no spells. Wizard levels 10+ and priest levels 8+ are kept for each creature and in saves; the
-books show them, memorize and unmemorize; resting refills them; their spells are cast from the action bar. **A save in
+books show them, memorize and unmemorize; resting refills them; their spells are cast from the action bar and, since 0.6.15, from Bubb's Spell Menu. **A save in
 which a creature uses these levels needs IEX.** Modders: [MODDERS.md](MODDERS.md#extra-spell-levels-wizard-10-priest-8).
 
 Since 0.6.5 these are real spell levels: scrolls (opcode 147), `AddSpecialAbility` and WeiDU `ADD_KNOWN_SPELL` learn a
@@ -480,7 +516,8 @@ IEX has the options screen EEex mods register their tabs in (`EEex_Options_*`), 
   with the **`\`** key. Values apply at once; a few say "(applies after a restart)".
 - IEX's own tabs: **Miscellaneous Keybinds** (the open key, a key that shows key codes), **Modules** (EEex.ini
   modules), **Uncap FPS** (frame rate and game speed, above), **Movement** (Pathfinding Redux, shown when it is
-  available), **Engine Fixes** (master switch and one toggle per [engine fix](#engine-fixes), restart required).
+  available), **Engine Fixes** (master switch and one toggle per [engine fix](#engine-fixes), restart required;
+  [Protagonist Death](#protagonist-death-option)), **Feedback** ([Cast Warnings](#cast-warnings)).
   Mods add their own tabs.
 
 ## Use Any Item options
@@ -517,6 +554,9 @@ Details: [USE_ANY_ITEM.md](https://github.com/sad0/IEX/blob/main/docs/USE_ANY_IT
 | IEX | Keycode Output Key | `` ` `` | Options screen |
 | IEX | Engine Fixes | 1 | [Engine fixes](#engine-fixes) |
 | IEX | Engine Fix `<name>` | 1 | Engine fixes (one key per fix) |
+| IEX | Protagonist Death | 0 | [Protagonist Death option](#protagonist-death-option) |
+| IEX | Cast Warnings | 0 | [Cast Warnings](#cast-warnings) |
+| IEX | Cast Warnings All Innates | 0 | [Cast Warnings](#cast-warnings) |
 | IEX | Unlimited Kits | 1 | [Unlimited kits](#unlimited-kits) |
 | IEX | Cumulative Caster Level | 0 | [Cumulative caster level](#cumulative-caster-level) |
 | IEX | Unlimited Summons | 0 | [Unlimited summons](#unlimited-summons) |
@@ -558,5 +598,5 @@ Environment variables (for testing; set them before starting the game):
 | `IEX_ENGINE_FIXES=0` / `1` | [Engine fixes](#engine-fixes) master switch (overrides `Baldur.lua`). |
 | `IEX_KIT_LIMIT=0` / `1` | [Unlimited kits](#unlimited-kits) off / on (overrides `Baldur.lua`). |
 | `IEX_CUMULATIVE_CASTER_LEVEL=0` / `1` | [Cumulative caster level](#cumulative-caster-level) off / on (overrides `Baldur.lua`). |
-| `IEX_MULTICLASS=0` / `1` | [Multiclasses](#multiclasses) off / on (overrides `Baldur.lua`). |
+| `IEX_MULTICLASS=0` / `1` | [Multiclasses](#multiclasses) not installed at all / fully on (overrides `Baldur.lua`). |
 | `IEX_ENGINE_FIXES_OFF=name,name` | The engine fixes named off (the per-fix `Baldur.lua` keys are then ignored). |

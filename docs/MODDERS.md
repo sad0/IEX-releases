@@ -45,6 +45,9 @@ Use the label check above if the component only needs the Lua API.
   `EEex_Area_ForAllOfTypeInRange`, `EEex_Area_ForAllOfTypeStringInRange`, `EEex_Area_CountAllOfTypeInRange`,
   `EEex_Area_CountAllOfTypeStringInRange`, `EEex_Sprite_GetModalTimerPercentage`, `EEex_Sprite_GetContingencyTimer`,
   `EEex_Sprite_GetContingencyTimerPercentage`.
+- Object ids the engine does not know (since 0.6.15): `EEex_Object_Hook_OnEvaluatingUnknown`, `CAIObjectType.NOONE` and
+  `CAIObjectType:Set`. Without a big party patch, Player7 to Player32 name nobody.
+- Native hook point `castStart(sprite, spellResRef, casterType)` (since 0.6.15), see [LUA_API.md](LUA_API.md#native-hook-points).
 
 ## What IEX does not support
 
